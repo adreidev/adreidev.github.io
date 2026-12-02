@@ -137,26 +137,33 @@ dialog.demo[open]{display:flex;flex-direction:column}
 .d-bar img{width:30px;height:30px;border-radius:8px}
 .d-bar b{font-weight:600;letter-spacing:-.01em}
 .d-bar small{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#a1a1aa;margin-left:4px}
-.d-close{margin-left:auto;width:36px;height:36px;border-radius:50%;border:1px solid rgb(255 255 255 / .16);background:rgb(255 255 255 / .06);color:inherit;cursor:pointer;display:grid;place-items:center}
+.d-view{margin-left:auto;display:flex;padding:3px;border-radius:999px;background:rgb(255 255 255 / .08);border:1px solid rgb(255 255 255 / .12)}
+.d-view[hidden]{display:none}
+.d-view button{border:0;background:transparent;color:#d4d4d8;font:500 13px/1 var(--font);padding:7px 14px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
+.d-view button[aria-pressed=true]{background:#f5f5f4;color:#0a0a0a}
+.d-view[hidden] + .d-close{margin-left:auto}
+.d-close{width:36px;height:36px;border-radius:50%;border:1px solid rgb(255 255 255 / .16);background:rgb(255 255 255 / .06);color:inherit;cursor:pointer;display:grid;place-items:center}
 .d-close:hover{background:rgb(255 255 255 / .14)}
 .d-close svg{width:16px;height:16px}
 .d-main{flex:1;min-height:0;display:grid;place-items:center;padding:0 24px}
-.d-stage{position:relative;aspect-ratio:var(--ar);width:min(100%,calc((100dvh - 170px) * var(--arn)));border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px rgb(255 255 255 / .1),0 40px 100px -20px rgb(0 0 0 / .7);background:#111}
+.d-stage{position:relative;aspect-ratio:var(--ar);width:min(100%,calc((100dvh - 170px) * var(--arn)));border-radius:14px;transition:border-radius .2s;overflow:hidden;box-shadow:0 0 0 1px rgb(255 255 255 / .1),0 40px 100px -20px rgb(0 0 0 / .7);background:#111}
+.d-stage.phone{border-radius:28px;box-shadow:0 0 0 1px rgb(255 255 255 / .14),0 0 0 8px #18181b,0 0 0 9px rgb(255 255 255 / .12),0 40px 100px -20px rgb(0 0 0 / .7)}
 .d-stage img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .18s ease}
 .d-stage img.swap{opacity:0}
 .hot{position:absolute;border:0;background:transparent;border-radius:8px;cursor:pointer;transition:background .15s,box-shadow .15s}
 .hot:hover,.hot:focus-visible{background:rgb(255 255 255 / .12);box-shadow:0 0 0 2px rgb(255 255 255 / .55);outline:0}
 .hot.pulse{animation:hot 1.4s ease-in-out 2}
 @keyframes hot{50%{background:rgb(255 255 255 / .16);box-shadow:0 0 0 2px rgb(255 255 255 / .6)}}
+.d-main{align-content:center;gap:14px}
+.d-hint{font-size:13px;color:#a1a1aa;text-align:center}
 .d-tabs{display:flex;justify-content:center;gap:6px;padding:16px 24px calc(18px + env(safe-area-inset-bottom));overflow-x:auto;scrollbar-width:none}
 .d-tabs::-webkit-scrollbar{display:none}
 .d-tabs button{flex:none;border:1px solid rgb(255 255 255 / .14);background:transparent;color:#d4d4d8;font:500 13px/1 var(--font);padding:8px 13px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
 .d-tabs button:hover{background:rgb(255 255 255 / .08)}
 .d-tabs button[aria-current=true]{background:#f5f5f4;color:#0a0a0a;border-color:#f5f5f4}
 @media (max-width:860px){
-  .d-bar{padding:12px 16px}.d-main{padding:0 12px}.d-tabs{justify-content:flex-start;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
+  .d-bar{padding:12px 16px;gap:10px}.d-bar small{display:none}.d-view button{padding:7px 12px}.d-main{padding:0 12px}.d-tabs{justify-content:flex-start;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
   .d-stage{border-radius:18px;width:min(100%,calc((100dvh - 140px) * var(--arn)))}
-  .no-hot .hot{pointer-events:none}
   .d-tabs button{padding:7px 11px;font-size:12.5px}
 }
 @media (prefers-reduced-motion:reduce){*,.reveal{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
@@ -198,8 +205,9 @@ dialog.demo[open]{display:flex;flex-direction:column}
 
 <dialog class="demo" id="demo" aria-labelledby="d-title">
   <div class="d-bar"><img id="d-logo" alt=""><b id="d-title"></b><small>Demo · datos ficticios</small>
+    <div class="d-view" id="d-view" role="group" aria-label="Versión"><button type="button" data-v="web">Web</button><button type="button" data-v="movil">Móvil</button></div>
     <button class="d-close" type="button" aria-label="Cerrar demo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
-  <div class="d-main"><div class="d-stage" id="d-stage"><img id="d-img" alt=""></div></div>
+  <div class="d-main"><div class="d-stage" id="d-stage"><img id="d-img" alt=""></div><p class="d-hint" id="d-hint" hidden>Gira el móvil para verla más grande</p></div>
   <nav class="d-tabs" id="d-tabs" aria-label="Pantallas"></nav>
 </dialog>
 
@@ -276,7 +284,11 @@ const dlg = document.getElementById('demo'), stage = document.getElementById('d-
 let cur = null, idx = 0;
 
 const mq = matchMedia('(max-width:860px)');
-const layout = () => (mq.matches && cur.demo.m) ? { ...cur.demo.m, dir:`img/demo/${cur.id}/m/` } : { ...cur.demo, dir:`img/demo/${cur.id}/` };
+const dView = document.getElementById('d-view');
+let view = null;   /* null = según el dispositivo; 'web' | 'movil' = elegido por el usuario */
+const isMobile = () => !!cur.demo.m && (view ? view === 'movil' : mq.matches);
+const layout = () => isMobile() ? { ...cur.demo.m, dir:`img/demo/${cur.id}/m/` } : { ...cur.demo, dir:`img/demo/${cur.id}/` };
+dView.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { view = b.dataset.v; show(idx, true); } });
 const src = (L, s) => `${L.dir}${s.id}.webp`;
 
 function openDemo(id){
@@ -284,6 +296,7 @@ function openDemo(id){
   document.getElementById('d-logo').src = cur.logo;
   document.getElementById('d-title').textContent = cur.name;
   dTabs.innerHTML = cur.demo.screens.map((s, k) => `<button type="button" data-k="${k}">${s.label}</button>`).join('');
+  dView.hidden = !cur.demo.m;
   document.documentElement.style.overflow = 'hidden';
   dlg.showModal(); show(0, true);
 }
@@ -291,8 +304,12 @@ function openDemo(id){
 function show(k, first){
   const d = cur.demo, L = layout(), s = d.screens[idx = (k + d.screens.length) % d.screens.length];
   if (first) d.screens.forEach(t => { new Image().src = src(L, t); });
+  const mob = isMobile();
+  stage.classList.toggle('phone', mob && !mq.matches);
+  dView.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.v === 'movil') === mob));
   stage.style.setProperty('--ar', `${L.w}/${L.h}`); stage.style.setProperty('--arn', L.w / L.h);
-  stage.classList.toggle('no-hot', mq.matches && !d.m);
+  stage.classList.toggle('no-hot', mq.matches && !mob);
+  document.getElementById('d-hint').hidden = !(mq.matches && !mob && innerHeight > innerWidth);
   dImg.classList.add('swap');
   const done = () => dImg.classList.remove('swap');
   setTimeout(() => { dImg.src = src(L, s); dImg.alt = `${cur.name}: ${s.label}`; dImg.decode ? dImg.decode().then(done, done) : done(); }, first ? 0 : 120);
@@ -309,7 +326,7 @@ function show(k, first){
   dTabs.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-current', j === idx));
   dTabs.children[idx].scrollIntoView({ block:'nearest', inline:'center', behavior: first ? 'auto' : 'smooth' });
 }
-mq.addEventListener('change', () => { if (dlg.open) show(idx, true); });
+mq.addEventListener('change', () => { if (dlg.open && !view) show(idx, true); });
 
 /* Deslizar para cambiar de pantalla */
 let tx = null;
