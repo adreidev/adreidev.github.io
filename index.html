@@ -228,7 +228,7 @@ const APPS = [
     tags:['Planificación','Órdenes de trabajo','Proyectos','RRHH','Facturación'],
     demo:{ w:2560, h:1274,
       screens:[
-        { id:'acceso', label:'Acceso' }, { id:'panel', label:'Panel' },
+        { id:'acceso', label:'Inicio' }, { id:'panel', label:'Panel' },
         { id:'planificacion', label:'Planificación' }, { id:'ordenes', label:'Órdenes' },
         { id:'rrhh', label:'RRHH' }, { id:'jornada', label:'Jornada' },
         { id:'recursos', label:'Recursos' }, { id:'clientes', label:'Clientes' },
@@ -262,17 +262,20 @@ const APPS = [
     /* Capturas en img/demo/finstack/<id>.webp. Zonas clicables en píxeles de la captura: [x, y, ancho, alto]. */
     demo:{ w:2560, h:1274,
       screens:[
+        { id:'acceso', label:'Inicio', webOnly:true },
         { id:'dashboard', label:'Dashboard' }, { id:'transacciones', label:'Transacciones' },
         { id:'cuentas', label:'Cuentas' }, { id:'informes', label:'Informes' },
         { id:'presupuestos', label:'Presupuestos' }, { id:'objetivos', label:'Objetivos' },
         { id:'recurrentes', label:'Recurrentes' },
       ],
       hot:[
-        { to:'dashboard',     r:[32,144,448,64] },
-        { to:'transacciones', r:[32,216,448,64] },
-        { to:'cuentas',       r:[32,288,448,64] },
-        { to:'informes',      r:[32,360,448,64] },
-        { to:'presupuestos',  r:[32,432,448,64] },
+        { to:'dashboard',     r:[2198,32,186,64],  on:['acceso'] },
+        { to:'dashboard',     r:[176,931,226,88],  on:['acceso'] },
+        { to:'dashboard',     r:[32,144,448,64],   not:['acceso'] },
+        { to:'transacciones', r:[32,216,448,64],   not:['acceso'] },
+        { to:'cuentas',       r:[32,288,448,64],   not:['acceso'] },
+        { to:'informes',      r:[32,360,448,64],   not:['acceso'] },
+        { to:'presupuestos',  r:[32,432,448,64],   not:['acceso'] },
         { to:'presupuestos',  r:[570,274,242,64],  on:['presupuestos','objetivos','recurrentes'] },
         { to:'objetivos',     r:[818,274,188,64],  on:['presupuestos','objetivos','recurrentes'] },
         { to:'recurrentes',   r:[1012,274,224,64], on:['presupuestos','objetivos','recurrentes'] },
@@ -297,6 +300,7 @@ const APPS = [
     /* parts: pantallas largas capturadas en varios tramos; se recorren con la rueda o el botón de desplazar. */
     demo:{ w:2560, h:1274,
       screens:[
+        { id:'acceso', label:'Inicio', webOnly:true },
         { id:'panel', label:'Panel' }, { id:'vehiculos', label:'Vehículos' },
         { id:'ficha', label:'Ficha' }, { id:'registro', label:'Registro' },
         { id:'preventivos', label:'Preventivos' },
@@ -304,9 +308,11 @@ const APPS = [
         { id:'calendario', label:'Calendario' },
       ],
       hot:[
-        { to:'panel',        r:[34,158,64,64] },
-        { to:'vehiculos',    r:[34,254,64,64] },
-        { to:'calendario',   r:[34,350,64,64] },
+        { to:'panel',        r:[2232,42,136,72],   on:['acceso'] },
+        { to:'panel',        r:[192,1062,282,80],  on:['acceso'] },
+        { to:'panel',        r:[34,158,64,64],     not:['acceso'] },
+        { to:'vehiculos',    r:[34,254,64,64],     not:['acceso'] },
+        { to:'calendario',   r:[34,350,64,64],     not:['acceso'] },
         { to:'ficha',        r:[1750,1140,745,134], on:['vehiculos'] },
         { to:'vehiculos',    r:[276,24,126,48],  on:['ficha','registro','preventivos','estadisticas','estadisticas-2'] },
         { to:'ficha',        r:[456,24,90,48],   on:['registro','preventivos','estadisticas','estadisticas-2'] },
@@ -349,25 +355,27 @@ const dView = document.getElementById('d-view');
 let view = null;   /* null = según el dispositivo; 'web' | 'movil' = elegido por el usuario */
 const isMobile = () => !!cur.demo.m && (view ? view === 'movil' : mq.matches);
 const layout = () => isMobile() ? { ...cur.demo.m, dir:`img/demo/${cur.id}/m/` } : { ...cur.demo, dir:`img/demo/${cur.id}/` };
-dView.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { view = b.dataset.v; show(idx, true); } });
+dView.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { const at = keep(); view = b.dataset.v; show(at(), true); } });
 const src = (L, s) => `${L.dir}${s.id}.webp`;
 
 function openDemo(id){
   cur = APPS.find(a => a.id === id);
   document.getElementById('d-logo').src = cur.logo;
   document.getElementById('d-title').textContent = cur.name;
-  dTabs.innerHTML = cur.demo.screens.map((s, k) => `<button type="button" data-k="${k}">${s.label}</button>`).join('');
   dView.hidden = !cur.demo.m;
   document.documentElement.style.overflow = 'hidden';
   dlg.showModal(); show(0, true);
 }
 
+const screens = () => cur.demo.screens.filter(t => !(t.webOnly && isMobile()));
+const keep = () => { const id = screens()[idx]?.id; return () => Math.max(0, screens().findIndex(t => t.id === id)); };
 function show(k, first, p = 0){
-  const d = cur.demo, L = layout(), prev = idx, s = d.screens[idx = (k + d.screens.length) % d.screens.length];
+  const d = cur.demo, L = layout(), S = screens(), prev = idx, s = S[idx = (k + S.length) % S.length];
+  if (first) dTabs.innerHTML = S.map((t, j) => `<button type="button" data-k="${j}">${t.label}</button>`).join('');
   const scroll = !first && prev === idx && p !== part ? (p > part ? 'down' : 'up') : null;
   part = s.parts ? Math.max(0, Math.min(p, s.parts.length - 1)) : 0;
   const img = s.parts ? s.parts[part] : s.id;
-  if (first) d.screens.flatMap(t => t.parts || [t.id]).forEach(id => { new Image().src = src(L, { id }); });
+  if (first) S.flatMap(t => t.parts || [t.id]).forEach(id => { new Image().src = src(L, { id }); });
   const mob = isMobile();
   stage.classList.toggle('phone', mob && !mq.matches);
   dView.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.v === 'movil') === mob));
@@ -384,7 +392,7 @@ function show(k, first, p = 0){
     Object.assign(b, { type:'button', className:'hot' + (first ? ' pulse' : ''), title:label });
     b.setAttribute('aria-label', `Ir a ${label}`);
     b.style.cssText = `left:${x / L.w * 100}%;top:${y / L.h * 100}%;width:${w / L.w * 100}%;height:${hh / L.h * 100}%`;
-    b.onclick = () => show(d.screens.findIndex(t => t.id === h.to));
+    b.onclick = () => show(S.findIndex(t => t.id === h.to));
     stage.appendChild(b);
   });
   stage.querySelector('.d-more')?.remove();
@@ -398,12 +406,12 @@ function show(k, first, p = 0){
   dTabs.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-current', j === idx));
   dTabs.children[idx].scrollIntoView({ block:'nearest', inline:'center', behavior: first ? 'auto' : 'smooth' });
 }
-mq.addEventListener('change', () => { if (dlg.open && !view) show(idx, true); });
+mq.addEventListener('change', () => { if (dlg.open && !view) { const at = keep(); show(at(), true); } });
 
 /* Rueda: recorre las pantallas largas por tramos */
 let wheelLock = 0;
 stage.addEventListener('wheel', e => {
-  const s = cur?.demo.screens[idx]; if (!s?.parts) return;
+  const s = cur && screens()[idx]; if (!s?.parts) return;
   e.preventDefault();
   if (Date.now() < wheelLock || Math.abs(e.deltaY) < 20) return;
   const p = part + (e.deltaY > 0 ? 1 : -1);
@@ -428,7 +436,7 @@ document.addEventListener('keydown', e => {
   if (!dlg.open) return;
   if (e.key === 'ArrowRight') show(idx + 1);
   if (e.key === 'ArrowLeft') show(idx - 1);
-  const sp = cur.demo.screens[idx].parts;
+  const sp = screens()[idx].parts;
   if (sp && e.key === 'ArrowDown' && part < sp.length - 1) { e.preventDefault(); show(idx, false, part + 1); }
   if (sp && e.key === 'ArrowUp' && part > 0) { e.preventDefault(); show(idx, false, part - 1); }
 });
