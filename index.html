@@ -225,7 +225,37 @@ dialog.demo[open]{display:flex;flex-direction:column}
 const APPS = [
   { id:'projekt', name:'Projekt', logo:'img/lg-projekt.png', kicker:'Empresas de servicios técnicos',
     desc:'Toda la operativa de una empresa de instalaciones y mantenimiento en un solo lugar: quién trabaja dónde, qué órdenes están abiertas, cómo van los proyectos y qué queda por cobrar.',
-    tags:['Planificación','Órdenes de trabajo','Proyectos','RRHH','Facturación'] },
+    tags:['Planificación','Órdenes de trabajo','Proyectos','RRHH','Facturación'],
+    demo:{ w:2560, h:1274,
+      screens:[
+        { id:'acceso', label:'Acceso' }, { id:'panel', label:'Panel' },
+        { id:'planificacion', label:'Planificación' }, { id:'ordenes', label:'Órdenes' },
+        { id:'rrhh', label:'RRHH' }, { id:'jornada', label:'Jornada' },
+        { id:'recursos', label:'Recursos' }, { id:'clientes', label:'Clientes' },
+        { id:'proyectos', label:'Proyectos' }, { id:'proyecto', label:'Proyecto' },
+        { id:'facturacion', label:'Facturación' }, { id:'productos', label:'Productos' },
+        { id:'almacenes', label:'Almacenes' },
+      ],
+      hot:[
+        { to:'panel',         r:[32,145,384,64], not:['acceso'] },
+        { to:'planificacion', r:[32,243,384,64], not:['acceso'] },
+        { to:'ordenes',       r:[32,315,384,64], not:['acceso'] },
+        { to:'rrhh',          r:[32,387,384,64], not:['acceso'] },
+        { to:'recursos',      r:[32,459,384,64], not:['acceso'] },
+        { to:'clientes',      r:[32,557,384,64], not:['acceso'] },
+        { to:'proyectos',     r:[32,629,384,64], not:['acceso'] },
+        { to:'facturacion',   r:[32,701,384,64], not:['acceso'] },
+        { to:'productos',     r:[32,799,384,64], not:['acceso'] },
+        { to:'almacenes',     r:[32,871,384,64], not:['acceso'] },
+        { to:'panel',         r:[1780,1005,640,88],   on:['acceso'] },
+        { to:'planificacion', r:[1530,585,240,60],    on:['panel'] },
+        { to:'planificacion', r:[2270,785,210,50],    on:['rrhh'] },
+        { to:'jornada',       r:[950,395,155,65],     on:['rrhh'] },
+        { to:'rrhh',          r:[485,35,170,65],      on:['jornada'] },
+        { to:'proyecto',      r:[482,700,2028,570],   on:['proyectos'] },
+        { to:'proyectos',     r:[495,195,285,60],     on:['proyecto'] },
+        { to:'proyectos',     r:[536,55,136,50],      on:['proyecto'] },
+      ] } },
   { id:'finstack', name:'FinStack', logo:'img/lg-finstack.svg', kicker:'Finanzas personales',
     desc:'Una visión completa del dinero: patrimonio, cuentas y movimientos, con los cobros y pagos de los próximos 30 días para decidir antes de que pasen.',
     tags:['Patrimonio','Previsión','Presupuestos','Informes'],
@@ -348,7 +378,7 @@ function show(k, first, p = 0){
   const done = () => { dImg.className = ''; };
   setTimeout(() => { dImg.src = src(L, { id:img }); dImg.alt = `${cur.name}: ${s.label}`; dImg.decode ? dImg.decode().then(done, done) : done(); }, first ? 0 : 120);
   stage.querySelectorAll('.hot').forEach(h => h.remove());
-  L.hot.filter(h => !h.on || h.on.includes(img)).forEach(h => {
+  L.hot.filter(h => (!h.on || h.on.includes(img)) && !h.not?.includes(img)).forEach(h => {
     const [x, y, w, hh] = h.r, b = document.createElement('button');
     const label = d.screens.find(t => t.id === h.to).label;
     Object.assign(b, { type:'button', className:'hot' + (first ? ' pulse' : ''), title:label });
