@@ -124,6 +124,41 @@ footer a:hover{color:var(--fg)}
   .gh .label{display:none}
 }
 @media (max-width:400px){:root{--s:.44}}
+
+/* Demo */
+.demo-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:10px 16px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:500 14px/1 var(--font);cursor:pointer;transition:transform .15s,opacity .15s}
+.demo-btn:hover{transform:translateY(-1px)}
+.demo-btn svg{width:15px;height:15px}
+.preview[data-demo]{cursor:zoom-in}
+dialog.demo{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:#f5f5f4;overflow:hidden}
+dialog.demo::backdrop{background:rgb(9 9 11 / .82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+dialog.demo[open]{display:flex;flex-direction:column}
+.d-bar{display:flex;align-items:center;gap:12px;padding:16px 24px}
+.d-bar img{width:30px;height:30px;border-radius:8px}
+.d-bar b{font-weight:600;letter-spacing:-.01em}
+.d-bar small{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#a1a1aa;margin-left:4px}
+.d-close{margin-left:auto;width:36px;height:36px;border-radius:50%;border:1px solid rgb(255 255 255 / .16);background:rgb(255 255 255 / .06);color:inherit;cursor:pointer;display:grid;place-items:center}
+.d-close:hover{background:rgb(255 255 255 / .14)}
+.d-close svg{width:16px;height:16px}
+.d-main{flex:1;min-height:0;display:grid;place-items:center;padding:0 24px}
+.d-stage{position:relative;aspect-ratio:var(--ar);width:min(100%,calc((100dvh - 170px) * var(--arn)));border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px rgb(255 255 255 / .1),0 40px 100px -20px rgb(0 0 0 / .7);background:#111}
+.d-stage img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .18s ease}
+.d-stage img.swap{opacity:0}
+.hot{position:absolute;border:0;background:transparent;border-radius:8px;cursor:pointer;transition:background .15s,box-shadow .15s}
+.hot:hover,.hot:focus-visible{background:rgb(255 255 255 / .12);box-shadow:0 0 0 2px rgb(255 255 255 / .55);outline:0}
+.hot.pulse{animation:hot 1.4s ease-in-out 2}
+@keyframes hot{50%{background:rgb(255 255 255 / .16);box-shadow:0 0 0 2px rgb(255 255 255 / .6)}}
+.d-tabs{display:flex;justify-content:center;gap:6px;padding:16px 24px calc(18px + env(safe-area-inset-bottom));overflow-x:auto;scrollbar-width:none}
+.d-tabs::-webkit-scrollbar{display:none}
+.d-tabs button{flex:none;border:1px solid rgb(255 255 255 / .14);background:transparent;color:#d4d4d8;font:500 13px/1 var(--font);padding:8px 13px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
+.d-tabs button:hover{background:rgb(255 255 255 / .08)}
+.d-tabs button[aria-current=true]{background:#f5f5f4;color:#0a0a0a;border-color:#f5f5f4}
+@media (max-width:860px){
+  .d-bar{padding:12px 16px}.d-main{padding:0 12px}.d-tabs{justify-content:flex-start;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
+  .d-stage{border-radius:18px;width:min(100%,calc((100dvh - 140px) * var(--arn)))}
+  .no-hot .hot{pointer-events:none}
+  .d-tabs button{padding:7px 11px;font-size:12.5px}
+}
 @media (prefers-reduced-motion:reduce){*,.reveal{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
 
 </style>
@@ -141,7 +176,7 @@ footer a:hover{color:var(--fg)}
   <section class="hero">
     <p class="eyebrow reveal">Software a medida</p>
     <h1 class="reveal">Cada necesidad merece su <em>propia herramienta.</em></h1>
-    <p class="lead reveal">Diseño y desarrollo personalizado para cada persona o empresa.Se analiza el problema, se busca una solución y se convierte en un producto claro, fiable y listo para el día a día, sea cual sea el sector.</p>
+    <p class="lead reveal">Diseño y desarrollo aplicaciones a partir de cómo trabaja cada persona o empresa, no al revés. Escucho el problema, encuentro la solución y la convierto en un producto claro, fiable y listo para el día a día, sea cual sea el sector.</p>
     <div class="steps reveal">
       <div class="step"><span>01</span><h3>Entender el problema</h3><p>Antes del código: procesos, personas y lo que de verdad hace falta.</p></div>
       <div class="step"><span>02</span><h3>Diseñar la solución</h3><p>Interfaces que se entienden a la primera, sin manuales.</p></div>
@@ -150,7 +185,7 @@ footer a:hover{color:var(--fg)}
   </section>
 
   <section aria-labelledby="work">
-    <div class="sec-head"><h2 id="work">Soluciones</h2><span id="count"></span></div>
+    <div class="sec-head"><h2 id="work">Trabajo seleccionado</h2><span id="count"></span></div>
     <ul class="apps" id="apps"></ul>
   </section>
 
@@ -160,6 +195,13 @@ footer a:hover{color:var(--fg)}
     <a href="https://github.com/adreidev">Ver perfil en GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
   </section>
 </main>
+
+<dialog class="demo" id="demo" aria-labelledby="d-title">
+  <div class="d-bar"><img id="d-logo" alt=""><b id="d-title"></b><small>Demo · datos ficticios</small>
+    <button class="d-close" type="button" aria-label="Cerrar demo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="d-main"><div class="d-stage" id="d-stage"><img id="d-img" alt=""></div></div>
+  <nav class="d-tabs" id="d-tabs" aria-label="Pantallas"></nav>
+</dialog>
 
 <footer><div class="wrap"><span>© <span id="y"></span> AndreiDev</span><a href="https://github.com/adreidev">github.com/adreidev</a></div></footer>
 
@@ -171,7 +213,39 @@ const APPS = [
     tags:['Planificación','Órdenes de trabajo','Proyectos','RRHH','Facturación'] },
   { id:'finstack', name:'FinStack', logo:'img/lg-finstack.svg', kicker:'Finanzas personales',
     desc:'Una visión completa del dinero: patrimonio, cuentas y movimientos, con los cobros y pagos de los próximos 30 días para decidir antes de que pasen.',
-    tags:['Patrimonio','Previsión','Presupuestos','Informes'] },
+    tags:['Patrimonio','Previsión','Presupuestos','Informes'],
+    /* Capturas en img/demo/finstack/<id>.webp. Zonas clicables en píxeles de la captura: [x, y, ancho, alto]. */
+    demo:{ w:2560, h:1274,
+      screens:[
+        { id:'dashboard', label:'Dashboard' }, { id:'transacciones', label:'Transacciones' },
+        { id:'cuentas', label:'Cuentas' }, { id:'informes', label:'Informes' },
+        { id:'presupuestos', label:'Presupuestos' }, { id:'objetivos', label:'Objetivos' },
+        { id:'recurrentes', label:'Recurrentes' },
+      ],
+      hot:[
+        { to:'dashboard',     r:[32,144,448,64] },
+        { to:'transacciones', r:[32,216,448,64] },
+        { to:'cuentas',       r:[32,288,448,64] },
+        { to:'informes',      r:[32,360,448,64] },
+        { to:'presupuestos',  r:[32,432,448,64] },
+        { to:'presupuestos',  r:[570,274,242,64],  on:['presupuestos','objetivos','recurrentes'] },
+        { to:'objetivos',     r:[818,274,188,64],  on:['presupuestos','objetivos','recurrentes'] },
+        { to:'recurrentes',   r:[1012,274,224,64], on:['presupuestos','objetivos','recurrentes'] },
+        { to:'presupuestos',  r:[2262,186,232,56], on:['informes'] },
+      ],
+      /* Versión móvil: img/demo/finstack/m/<id>.webp */
+      m:{ w:1320, h:2868,
+        hot:[
+          { to:'dashboard',     r:[0,2677,220,191] },
+          { to:'transacciones', r:[220,2677,220,191] },
+          { to:'cuentas',       r:[440,2677,220,191] },
+          { to:'informes',      r:[660,2677,220,191] },
+          { to:'presupuestos',  r:[880,2677,220,191] },
+          { to:'presupuestos',  r:[63,386,340,96],  on:['presupuestos','objetivos','recurrentes'] },
+          { to:'objetivos',     r:[412,386,257,96], on:['presupuestos','objetivos','recurrentes'] },
+          { to:'recurrentes',   r:[680,386,307,96], on:['presupuestos','objetivos','recurrentes'] },
+          { to:'presupuestos',  r:[920,254,351,87], on:['informes'] },
+        ] } } },
   { id:'wrenk', name:'Wrenk', logo:'img/lg-wrenk.svg', kicker:'Flotas y mantenimiento',
     desc:'Control total de la flota en un solo panel: mantenimientos preventivos planificados, repostajes, consumo y coste real por kilómetro de cada vehículo. Menos averías imprevistas y decisiones basadas en datos.',
     tags:['Mantenimiento preventivo','Planificación','Consumo','Coste por km','Comparativa anual'] },
@@ -185,14 +259,76 @@ document.getElementById('apps').innerHTML = APPS.map(a => `
       <h3>${a.name}</h3>
       <p>${a.desc}</p>
       <ul class="chips">${a.tags.map(t => `<li>${t}</li>`).join('')}</ul>
+      ${a.demo ? `<button class="demo-btn" type="button" data-demo="${a.id}">Explorar demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>` : ''}
     </div>
-    <div class="preview p-${a.id}" role="img" aria-label="Captura de ${a.name} con datos de demostración">
+    <div class="preview p-${a.id}" role="img" aria-label="Captura de ${a.name} con datos de demostración"${a.demo ? ` data-demo="${a.id}"` : ''}>
       <img class="screen" src="img/shot-${a.id}.webp" alt="" width="1280" height="637" decoding="async" loading="lazy">
     </div>
   </li>`).join('');
 
 document.getElementById('count').textContent = String(APPS.length).padStart(2, '0');
 document.getElementById('y').textContent = new Date().getFullYear();
+
+
+/* ---------- Demo navegable ---------- */
+const dlg = document.getElementById('demo'), stage = document.getElementById('d-stage'),
+      dImg = document.getElementById('d-img'), dTabs = document.getElementById('d-tabs');
+let cur = null, idx = 0;
+
+const mq = matchMedia('(max-width:860px)');
+const layout = () => (mq.matches && cur.demo.m) ? { ...cur.demo.m, dir:`img/demo/${cur.id}/m/` } : { ...cur.demo, dir:`img/demo/${cur.id}/` };
+const src = (L, s) => `${L.dir}${s.id}.webp`;
+
+function openDemo(id){
+  cur = APPS.find(a => a.id === id);
+  document.getElementById('d-logo').src = cur.logo;
+  document.getElementById('d-title').textContent = cur.name;
+  dTabs.innerHTML = cur.demo.screens.map((s, k) => `<button type="button" data-k="${k}">${s.label}</button>`).join('');
+  document.documentElement.style.overflow = 'hidden';
+  dlg.showModal(); show(0, true);
+}
+
+function show(k, first){
+  const d = cur.demo, L = layout(), s = d.screens[idx = (k + d.screens.length) % d.screens.length];
+  if (first) d.screens.forEach(t => { new Image().src = src(L, t); });
+  stage.style.setProperty('--ar', `${L.w}/${L.h}`); stage.style.setProperty('--arn', L.w / L.h);
+  stage.classList.toggle('no-hot', mq.matches && !d.m);
+  dImg.classList.add('swap');
+  const done = () => dImg.classList.remove('swap');
+  setTimeout(() => { dImg.src = src(L, s); dImg.alt = `${cur.name}: ${s.label}`; dImg.decode ? dImg.decode().then(done, done) : done(); }, first ? 0 : 120);
+  stage.querySelectorAll('.hot').forEach(h => h.remove());
+  L.hot.filter(h => !h.on || h.on.includes(s.id)).forEach(h => {
+    const [x, y, w, hh] = h.r, b = document.createElement('button');
+    const label = d.screens.find(t => t.id === h.to).label;
+    Object.assign(b, { type:'button', className:'hot' + (first ? ' pulse' : ''), title:label });
+    b.setAttribute('aria-label', `Ir a ${label}`);
+    b.style.cssText = `left:${x / L.w * 100}%;top:${y / L.h * 100}%;width:${w / L.w * 100}%;height:${hh / L.h * 100}%`;
+    b.onclick = () => show(d.screens.findIndex(t => t.id === h.to));
+    stage.appendChild(b);
+  });
+  dTabs.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-current', j === idx));
+  dTabs.children[idx].scrollIntoView({ block:'nearest', inline:'center', behavior: first ? 'auto' : 'smooth' });
+}
+mq.addEventListener('change', () => { if (dlg.open) show(idx, true); });
+
+/* Deslizar para cambiar de pantalla */
+let tx = null;
+stage.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive:true });
+stage.addEventListener('touchend', e => {
+  if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null;
+  if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
+});
+
+document.addEventListener('click', e => { const t = e.target.closest('[data-demo]'); if (t) openDemo(t.dataset.demo); });
+dTabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.k); });
+dlg.querySelector('.d-close').onclick = () => dlg.close();
+dlg.addEventListener('click', e => { if (e.target === dlg || e.target.classList.contains('d-main')) dlg.close(); });
+dlg.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+document.addEventListener('keydown', e => {
+  if (!dlg.open) return;
+  if (e.key === 'ArrowRight') show(idx + 1);
+  if (e.key === 'ArrowLeft') show(idx - 1);
+});
 
 /* Aparición al hacer scroll */
 const io = 'IntersectionObserver' in window && new IntersectionObserver(es => es.forEach(e => {
