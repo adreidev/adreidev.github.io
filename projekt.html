@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projekt — Gestión para empresas de servicios técnicos · AndreiDev</title>
+<meta name="description" content="Planificación, órdenes de trabajo, fichaje desde el móvil, registro de jornada, proyectos, facturación y almacén en una sola aplicación para empresas de servicios técnicos.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Projekt — La gestión de tu empresa de servicios técnicos, en un solo sitio">
+<meta property="og:description" content="La oficina planifica, el técnico ficha y reporta desde el móvil, y la dirección ve cómo va cada obra.">
+<meta property="og:image" content="https://adreidev.github.io/img/shot-projekt.webp">
+<meta property="og:url" content="https://adreidev.github.io/projekt.html">
+<link rel="icon" href="img/lg-projekt.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/demo.css">
+<style>
+:root{--teal:#14838f;--teal-soft:color-mix(in srgb,var(--teal) 12%,transparent)}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--muted);padding:7px 10px;border-radius:999px;transition:color .15s}
+.back:hover{color:var(--fg)}
+.back svg{width:15px;height:15px}
+
+/* Hero */
+.hero{padding:72px 0 0}
+.hero .id{display:flex;align-items:center;gap:12px;margin-top:22px}
+.hero .id img{width:44px;height:44px;border-radius:11px;box-shadow:0 0 0 1px var(--border)}
+.hero .id b{font-size:18px;font-weight:600;letter-spacing:-.02em}
+.hero h1{max-width:18ch;margin-top:18px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.hero .facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:28px;font-size:13.5px;color:var(--muted);list-style:none}
+.hero .facts li{display:flex;align-items:center;gap:7px}
+.hero .facts li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal)}
+
+.stagebox{position:relative;margin-top:56px;padding:48px 48px 0;border-radius:28px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(80% 120% at 100% 0%,#1f5560 0%,transparent 60%),linear-gradient(150deg,#13222a,#0c171c)}
+.stagebox::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background-image:radial-gradient(rgb(255 255 255 / .2) 1px,transparent 1px);background-size:18px 18px;
+  -webkit-mask-image:radial-gradient(120% 90% at 0% 0%,#000 30%,transparent 75%);mask-image:radial-gradient(120% 90% at 0% 0%,#000 30%,transparent 75%)}
+.stagebox img{display:block;width:100%;height:auto;border-radius:14px 14px 0 0;box-shadow:0 0 0 1px rgb(255 255 255 / .08),0 30px 80px -20px rgb(0 0 0 / .6)}
+
+/* Secciones */
+.section{padding-top:112px}
+.sec-label{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sec-title{font-size:clamp(28px,3.8vw,42px);line-height:1.08;letter-spacing:-.035em;font-weight:600;margin-top:14px;max-width:22ch}
+.sec-sub{color:var(--muted);margin-top:14px;max-width:60ch;font-size:16px}
+
+/* Recorrido */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:40px;list-style:none;counter-reset:f}
+.flow a{position:relative;display:flex;flex-direction:column;height:100%;padding:22px;border:1px solid var(--border);border-radius:18px;background:var(--surface);transition:border-color .2s,transform .2s}
+.flow a:hover{border-color:var(--border-strong);transform:translateY(-2px)}
+.flow li{position:relative}
+.flow li:not(:last-child)::after{content:"";position:absolute;top:50%;right:-12px;width:12px;height:1px;background:var(--border-strong)}
+.flow .n{font:500 12px/1 var(--mono);color:var(--teal)}
+.flow h3{font-size:16px;font-weight:600;letter-spacing:-.01em;margin-top:14px}
+.flow p{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.55}
+.flow .who{margin-top:auto;padding-top:16px;font:500 11.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+
+/* Módulos */
+.mod{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center;padding:72px 0;border-top:1px solid var(--border)}
+.mod:first-of-type{border-top:0;padding-top:48px}
+.mod:nth-of-type(even) .copy{order:2}
+.mod .tag{display:inline-flex;align-items:center;gap:8px;font:500 11.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.mod .tag i{font-style:normal;color:var(--teal)}
+.mod .tag span{padding:4px 8px;border-radius:999px;background:var(--chip);color:var(--muted);letter-spacing:.02em;text-transform:none;font-family:var(--font);font-size:12px}
+.problem{margin-top:22px;padding:14px 16px;border-left:2px solid var(--border-strong);background:var(--chip);border-radius:0 12px 12px 0}
+.problem small{display:block;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+.problem p{font-size:14.5px;color:var(--muted);line-height:1.55}
+.mod h2{font-size:clamp(24px,2.8vw,32px);line-height:1.12;letter-spacing:-.03em;font-weight:600;margin-top:26px}
+.mod ul{list-style:none;margin-top:18px;display:grid;gap:10px}
+.mod li{display:grid;grid-template-columns:20px 1fr;gap:10px;font-size:15px;line-height:1.5}
+.mod li svg{width:18px;height:18px;margin-top:2px;color:var(--teal)}
+.see{display:inline-flex;align-items:center;gap:6px;margin-top:24px;font-size:14px;font-weight:500;border:0;background:none;color:var(--fg);cursor:pointer;padding:0;border-bottom:1px solid var(--border-strong);padding-bottom:2px;transition:border-color .15s}
+.see:hover{border-color:var(--fg)}
+.see svg{width:14px;height:14px}
+
+.shot{position:relative;display:block;width:100%;border:0;padding:28px;border-radius:24px;overflow:hidden;isolation:isolate;cursor:zoom-in;
+  background:radial-gradient(80% 120% at 100% 0%,#1f5560 0%,transparent 60%),linear-gradient(150deg,#13222a,#0c171c)}
+.shot img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 1px rgb(255 255 255 / .08),0 24px 60px -20px rgb(0 0 0 / .6);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.shot:hover img{transform:translateY(-4px)}
+.shot .hint{position:absolute;right:16px;bottom:14px;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:rgb(255 255 255 / .1);color:#e5e7eb;font:500 12px/1 var(--font);backdrop-filter:blur(6px);opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s}
+.shot:hover .hint,.shot:focus-visible .hint{opacity:1;transform:none}
+.phones{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:32px 40px 0}
+.phones img{border-radius:22px 22px 0 0;box-shadow:0 0 0 1px rgb(255 255 255 / .1),0 0 0 6px #18181b,0 24px 60px -20px rgb(0 0 0 / .6)}
+.phones img:nth-child(2){margin-top:48px}
+.shot.phones-wrap{padding-bottom:0}
+
+/* Qué incluye */
+.plans{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;margin-top:40px}
+.plan{padding:24px;border:1px solid var(--border);border-radius:18px;background:var(--surface)}
+.plan.base{border-color:color-mix(in srgb,var(--teal) 45%,var(--border));box-shadow:0 0 0 3px var(--teal-soft)}
+.plan small{font:500 11.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.plan h3{font-size:18px;font-weight:600;letter-spacing:-.02em;margin-top:10px}
+.plan p{font-size:14px;color:var(--muted);margin-top:6px}
+.plan .chips{margin-top:16px}
+
+@media (max-width:860px){
+  .hero{padding-top:44px}
+  .stagebox{margin-top:40px;padding:20px 20px 0;border-radius:22px}
+  .stagebox img{border-radius:10px 10px 0 0}
+  .section{padding-top:80px}
+  .flow{grid-template-columns:1fr;gap:10px;margin-top:28px}
+  .flow li:not(:last-child)::after{top:auto;bottom:-10px;left:32px;right:auto;width:1px;height:10px}
+  .mod{grid-template-columns:1fr;gap:28px;padding:56px 0}
+  .mod .copy,.mod:nth-of-type(even) .copy{order:2}
+  .shot{padding:16px;border-radius:20px}
+  .shot img.crop{aspect-ratio:4/3;object-fit:cover;object-position:var(--focus,30% 30%)}
+  .shot .hint{opacity:1;transform:none}
+  .phones{gap:12px;padding:20px 20px 0}
+  .phones img{border-radius:16px 16px 0 0;box-shadow:0 0 0 1px rgb(255 255 255 / .1),0 0 0 4px #18181b}
+  .phones img:nth-child(2){margin-top:32px}
+  .plans{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="AndreiDev, inicio"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>andrei<b>dev</b></span></a>
+    <nav>
+      <a class="back" href="index.html#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Todas las apps</a>
+      <a class="gh" href="https://github.com/adreidev" rel="me"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg><span class="label">adreidev</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow reveal">Caso · Empresas de servicios técnicos</p>
+    <div class="id reveal"><img src="img/lg-projekt.png" alt="" width="44" height="44"><b>Projekt</b></div>
+    <h1 class="reveal">La gestión de tu empresa de servicios técnicos, <em>en un solo sitio.</em></h1>
+    <p class="lead reveal">Projekt sustituye el Excel del planning, los partes en papel y los avisos por WhatsApp por una sola aplicación. La oficina planifica, el técnico ficha y reporta desde el móvil, y la dirección ve en todo momento cómo va cada obra y qué queda por cobrar.</p>
+    <div class="actions reveal">
+      <button class="btn btn-dark" type="button" data-demo="projekt">Explorar la demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      <a class="btn btn-line" href="#recorrido">Cómo funciona</a>
+    </div>
+    <ul class="facts reveal">
+      <li>Oficina en el ordenador, técnicos en el móvil</li>
+      <li>Funciona en el navegador</li>
+      <li>Español, inglés, catalán y francés</li>
+    </ul>
+    <button class="stagebox reveal" type="button" data-demo="projekt" aria-label="Abrir la demo de Projekt" style="border:0;width:100%;display:block;cursor:zoom-in">
+      <img src="img/shot-projekt.webp" alt="Pantalla de acceso de Projekt con los módulos incluidos" width="2560" height="1274" fetchpriority="high">
+    </button>
+  </section>
+
+  <section class="section" id="recorrido">
+    <p class="sec-label reveal">El recorrido de un aviso</p>
+    <h2 class="sec-title reveal">De la llamada del cliente a la factura, sin pasar por papel.</h2>
+    <p class="sec-sub reveal">Cada paso alimenta al siguiente: nada se escribe dos veces y todo el mundo ve la misma información.</p>
+    <ol class="flow">
+      <li class="reveal"><a href="#ordenes"><span class="n">01</span><h3>Entra el aviso</h3><p>Se registra como orden de trabajo, con cliente, tipo y prioridad.</p><span class="who">Oficina</span></a></li>
+      <li class="reveal"><a href="#planificacion"><span class="n">02</span><h3>Se planifica</h3><p>Se asigna a técnicos y vehículos en el planning semanal.</p><span class="who">Oficina</span></a></li>
+      <li class="reveal"><a href="#tecnico"><span class="n">03</span><h3>Se ejecuta</h3><p>El técnico ficha contra la orden y reporta trabajo, fotos y material.</p><span class="who">Técnico · móvil</span></a></li>
+      <li class="reveal"><a href="#proyectos"><span class="n">04</span><h3>Se cobra</h3><p>Horas y material ya están imputados: el margen y la factura salen solos.</p><span class="who">Dirección</span></a></li>
+    </ol>
+  </section>
+
+  <section class="section" id="modulos" aria-label="Módulos">
+    <p class="sec-label reveal">Módulo a módulo</p>
+    <h2 class="sec-title reveal">Cada problema del día a día, con su solución.</h2>
+
+    <article class="mod" id="panel">
+      <div class="copy reveal">
+        <p class="tag"><i>01</i> Panel <span>Incluido</span></p>
+        <div class="problem"><small>El problema</small><p>Para saber cómo está la empresa hay que preguntar a varias personas y abrir varios archivos.</p></div>
+        <h2>Cada mañana, la foto completa en una pantalla.</h2>
+        <ul>
+          <li>{check}Quién trabaja hoy, quién está ausente y quién queda libre</li>
+          <li>{check}Órdenes abiertas y cuántas se han vencido</li>
+          <li>{check}Proyectos que se salen del presupuesto y lo pendiente de cobro</li>
+        </ul>
+        <button class="see" type="button" data-demo="projekt" data-screen="panel">Verlo en la demo {arrow}</button>
+      </div>
+      <button class="shot reveal" type="button" data-demo="projekt" data-screen="panel" aria-label="Abrir el Panel en la demo">
+        <img class="crop" style="--focus:40% 35%" src="img/demo/projekt/panel.webp" alt="Panel de Projekt con equipo de hoy, órdenes abiertas, proyectos y pendiente de cobro" width="2560" height="1274" loading="lazy">
+        <span class="hint">Abrir en la demo</span>
+      </button>
+    </article>
+
+    <article class="mod" id="planificacion">
+      <div class="copy reveal">
+        <p class="tag"><i>02</i> Planificación <span>Incluido</span></p>
+        <div class="problem"><small>El problema</small><p>El planning vive en una pizarra o en un Excel que solo entiende quien lo hace. Mover a un técnico de obra son tres llamadas.</p></div>
+        <h2>Todo el equipo y los vehículos en una sola vista semanal.</h2>
+        <ul>
+          <li>{check}Técnicos y maquinaria en la misma línea de tiempo, semana a semana</li>
+          <li>{check}Vacaciones y ausencias visibles: nadie se planifica por error</li>
+          <li>{check}Cada bloque es una orden de trabajo real, con su cliente y su duración</li>
+        </ul>
+        <button class="see" type="button" data-demo="projekt" data-screen="planificacion">Verlo en la demo {arrow}</button>
+      </div>
+      <button class="shot reveal" type="button" data-demo="projekt" data-screen="planificacion" aria-label="Abrir la Planificación en la demo">
+        <img class="crop" style="--focus:55% 35%" src="img/demo/projekt/planificacion.webp" alt="Planning semanal de técnicos con órdenes de trabajo y vacaciones" width="2560" height="1274" loading="lazy">
+        <span class="hint">Abrir en la demo</span>
+      </button>
+    </article>
+
+    <article class="mod" id="ordenes">
+      <div class="copy reveal">
+        <p class="tag"><i>03</i> Órdenes de trabajo <span>Incluido</span></p>
+        <div class="problem"><small>El problema</small><p>Los avisos llegan por teléfono, WhatsApp o en una nota. Algunos se pierden y de otros nadie sabe en qué punto están.</p></div>
+        <h2>Cada aviso se convierte en una orden con dueño y estado.</h2>
+        <ul>
+          <li>{check}Código, cliente, tipo y prioridad en cada orden</li>
+          <li>{check}Estados claros: pendiente de planificar, planificada, cerrada</li>
+          <li>{check}Aviso de material pendiente antes de salir a la obra</li>
+        </ul>
+        <button class="see" type="button" data-demo="projekt" data-screen="ordenes">Verlo en la demo {arrow}</button>
+      </div>
+      <button class="shot reveal" type="button" data-demo="projekt" data-screen="ordenes" aria-label="Abrir las Órdenes en la demo">
+        <img class="crop" style="--focus:45% 45%" src="img/demo/projekt/ordenes.webp" alt="Listado de órdenes de trabajo con cliente, tipo y estado" width="2560" height="1274" loading="lazy">
+        <span class="hint">Abrir en la demo</span>
+      </button>
+    </article>
+
+    <article class="mod" id="tecnico">
+      <div class="copy reveal">
+        <p class="tag"><i>04</i> App del técnico <span>Incluido</span></p>
+        <div class="problem"><small>El problema</small><p>El técnico apunta horas y material en papel. La oficina lo pasa a limpio a final de mes, con errores y semanas de retraso.</p></div>
+        <h2>El técnico ficha y reporta desde el móvil, en la propia obra.</h2>
+        <ul>
+          <li>{check}Ficha la entrada y la salida contra la orden en la que trabaja</li>
+          <li>{check}Al salir cuenta qué ha hecho y añade fotos, material y vehículos usados</li>
+          <li>{check}Consulta su planning, la dirección de la obra y el contacto del cliente</li>
+        </ul>
+        <button class="see" type="button" data-demo="projekt" data-role="tecnico">Verlo en la demo {arrow}</button>
+      </div>
+      <button class="shot phones-wrap reveal" type="button" data-demo="projekt" data-role="tecnico" aria-label="Abrir la app del técnico en la demo">
+        <span class="phones">
+          <img src="img/demo/projekt/m/mijornada.webp" alt="Mi jornada: fichaje en curso contra una orden de trabajo" width="1320" height="2868" loading="lazy">
+          <img src="img/demo/projekt/m/fichar.webp" alt="Fichar salida con trabajo realizado, fotos y material usado" width="1320" height="2868" loading="lazy">
+        </span>
+        <span class="hint">Abrir en la demo</span>
+      </button>
+    </article>
+
+    <article class="mod" id="jornada">
+      <div class="copy reveal">
+        <p class="tag"><i>05</i> RRHH y registro de jornada <span>Incluido</span></p>
+        <div class="problem"><small>El problema</small><p>El registro de jornada es obligatorio, pero se rellena tarde, a mano y sin cruzarlo con lo que estaba planificado.</p></div>
+        <h2>La jornada se calcula sola a partir de los fichajes.</h2>
+        <ul>
+          <li>{check}Horas registradas frente a teóricas, horas extra y días sin registro</li>
+          <li>{check}Distingue el fichaje real, el posterior y el hecho desde oficina</li>
+          <li>{check}Imprimir el mes o exportarlo a CSV para la gestoría</li>
+        </ul>
+        <button class="see" type="button" data-demo="projekt" data-screen="jornada">Verlo en la demo {arrow}</button>
+      </div>
+      <button class="shot reveal" type="button" data-demo="projekt" data-screen="jornada" aria-label="Abrir el registro de jornada en la demo">
+        <img class="crop" style="--focus:45% 30%" src="img/demo/projekt/jornada.webp" alt="Registro de jornada mensual de un trabajador con horas extra y diferencias" width="2560" height="1274" loading="lazy">
+        <span class="hint">Abrir en la demo</span>
+      </button>
+    </article>
+
+    <article class="mod" id="proyectos">
+      <div class="copy reveal">
+        <p class="tag"><i>06</i> Proyectos y facturación <span>Módulo Proyectos</span></p>
+        <div class="problem"><small>El problema</small><p>No se sabe si una obra gana o pierde dinero hasta que se cierra. Y para facturar hay que rehacer el presupuesto en otro programa.</p></div>
+        <h2>Presupuesto, costes y margen de cada obra, en vivo.</h2>
+        <ul>
+          <li>{check}Costes de mano de obra y material acumulados frente al presupuesto</li>
+          <li>{check}Margen y pendiente de facturar siempre a la vista</li>
+          <li>{check}Del presupuesto a la proforma y a la factura sin volver a escribir nada</li>
+        </ul>
+        <button class="see" type="button" data-demo="projekt" data-screen="proyecto">Verlo en la demo {arrow}</button>
+      </div>
+      <button class="shot reveal" type="button" data-demo="projekt" data-screen="proyecto" aria-label="Abrir el detalle de proyecto en la demo">
+        <img class="crop" style="--focus:45% 65%" src="img/demo/projekt/proyecto.webp" alt="Detalle de proyecto con presupuesto, costes acumulados, margen y facturado" width="2560" height="1274" loading="lazy">
+        <span class="hint">Abrir en la demo</span>
+      </button>
+    </article>
+
+    <article class="mod" id="almacen">
+      <div class="copy reveal">
+        <p class="tag"><i>07</i> Almacén <span>Módulo Almacén</span></p>
+        <div class="problem"><small>El problema</small><p>Nadie sabe con certeza qué material hay, dónde está ni cuándo hay que pedir más.</p></div>
+        <h2>Stock por ubicación, con la nave en 3D.</h2>
+        <ul>
+          <li>{check}Cada producto con su stock, coste, precio de venta y ubicación</li>
+          <li>{check}Plano de la nave por sectores: estanterías, racks, jaulas y muelle</li>
+          <li>{check}El material que reporta el técnico se descuenta tras revisarlo la oficina</li>
+        </ul>
+        <button class="see" type="button" data-demo="projekt" data-screen="almacenes">Verlo en la demo {arrow}</button>
+      </div>
+      <button class="shot reveal" type="button" data-demo="projekt" data-screen="almacenes" aria-label="Abrir el almacén en la demo">
+        <img class="crop" style="--focus:40% 55%" src="img/demo/projekt/almacenes.webp" alt="Plano 3D de la nave principal con sus sectores de almacenaje" width="2560" height="1274" loading="lazy">
+        <span class="hint">Abrir en la demo</span>
+      </button>
+    </article>
+
+    <article class="mod" id="clientes">
+      <div class="copy reveal">
+        <p class="tag"><i>08</i> Clientes y recursos <span>Incluido</span></p>
+        <div class="problem"><small>El problema</small><p>Datos de clientes, direcciones y equipos repartidos entre agendas, correos y la memoria de cada uno.</p></div>
+        <h2>Una ficha única para cada cliente y cada recurso.</h2>
+        <ul>
+          <li>{check}Clientes con dirección, contacto, proyectos y órdenes de trabajo</li>
+          <li>{check}Vehículos, maquinaria y herramientas con su tarifa por hora o por día</li>
+          <li>{check}Los recursos se asignan en el planning igual que las personas</li>
+        </ul>
+        <button class="see" type="button" data-demo="projekt" data-screen="clientes">Verlo en la demo {arrow}</button>
+      </div>
+      <button class="shot reveal" type="button" data-demo="projekt" data-screen="clientes" aria-label="Abrir los clientes en la demo">
+        <img class="crop" style="--focus:40% 45%" src="img/demo/projekt/clientes.webp" alt="Listado de clientes con dirección, contacto, proyectos y órdenes" width="2560" height="1274" loading="lazy">
+        <span class="hint">Abrir en la demo</span>
+      </button>
+    </article>
+  </section>
+
+  <section class="section" id="incluye">
+    <p class="sec-label reveal">Qué incluye</p>
+    <h2 class="sec-title reveal">Empieza por lo esencial y añade módulos cuando los necesites.</h2>
+    <div class="plans">
+      <div class="plan base reveal"><small>Base</small><h3>Incluido</h3><p>Lo necesario para organizar el equipo y cumplir con el registro de jornada.</p>
+        <ul class="chips"><li>Panel</li><li>Planificación</li><li>Órdenes</li><li>App del técnico</li><li>RRHH</li><li>Clientes</li><li>Recursos</li></ul></div>
+      <div class="plan reveal"><small>Módulo</small><h3>Proyectos</h3><p>Para controlar el margen de cada obra y facturar sin rehacer nada.</p>
+        <ul class="chips"><li>Proyectos</li><li>Facturación</li></ul></div>
+      <div class="plan reveal"><small>Módulo</small><h3>Almacén</h3><p>Para saber qué material hay, dónde y cuánto cuesta.</p>
+        <ul class="chips"><li>Productos</li><li>Almacenes</li></ul></div>
+    </div>
+  </section>
+
+  <section class="cta reveal">
+    <h2>¿Te has reconocido en alguno de estos problemas?</h2>
+    <p>Projekt se adapta a cómo trabaja cada empresa. Explora la demo con datos de ejemplo o mira el resto de aplicaciones.</p>
+    <div class="actions">
+      <button class="btn" type="button" data-demo="projekt">Explorar la demo completa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      <a class="btn btn-ghost" href="index.html#work">Ver otras aplicaciones</a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© <span data-year></span> AndreiDev · Projekt</span><a href="https://github.com/adreidev">github.com/adreidev</a></div></footer>
+
+<script src="assets/apps.js"></script>
+<script>
+/* Iconos de las listas y enlaces */
+const ICON = {
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+  arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>',
+};
+document.querySelectorAll('.mod').forEach(m => { m.innerHTML = m.innerHTML.replace(/\{(check|arrow)\}/g, (_, k) => ICON[k]); });
+</script>
+<script src="assets/demo.js"></script>
+</body>
+</html>
