@@ -59,6 +59,36 @@ h1 em{font-style:normal;color:var(--faint)}
 .cta .btn{background:var(--bg);color:var(--fg)}
 .cta .btn-ghost{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 30%,transparent)}
 
+/* Contacto */
+.cta.has-form{display:grid;grid-template-columns:1fr minmax(0,440px);gap:48px;align-items:start}
+.cta.has-form>*{position:relative;z-index:1}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.contact .full{grid-column:1/-1}
+.contact label{display:grid;gap:6px;font-size:12.5px;font-weight:500;color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.contact label i{font-style:normal;opacity:.6;font-weight:400}
+.contact input,.contact textarea{font:inherit;font-size:15px;color:var(--bg);width:100%;padding:11px 13px;border-radius:10px;
+  background:color-mix(in srgb,var(--bg) 7%,transparent);border:1px solid color-mix(in srgb,var(--bg) 18%,transparent);outline:none;transition:border-color .2s,background .2s}
+.contact textarea{min-height:120px;resize:vertical}
+.contact input::placeholder,.contact textarea::placeholder{color:color-mix(in srgb,var(--bg) 38%,transparent)}
+.contact input:focus,.contact textarea:focus{border-color:color-mix(in srgb,var(--bg) 55%,transparent);background:color-mix(in srgb,var(--bg) 10%,transparent)}
+.contact .consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:12.5px;line-height:1.5}
+.contact .consent input{width:16px;height:16px;flex:none;margin-top:2px;padding:0;accent-color:var(--bg)}
+.contact .consent a{text-decoration:underline;text-underline-offset:2px}
+.contact details{font-size:12px;line-height:1.55;color:color-mix(in srgb,var(--bg) 55%,transparent)}
+.contact summary{cursor:pointer;width:max-content}
+.contact details p{margin-top:6px;max-width:none;opacity:1}
+.contact .btn{justify-self:start;border:0;cursor:pointer}
+.contact .btn[disabled]{opacity:.6;cursor:wait}
+.contact .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.contact .status{font-size:13.5px;align-self:center;margin:0}
+.contact .status.err{color:#ff9b8f;opacity:1}
+.contact.sent>:not(.done){display:none}
+.contact .done{display:none;grid-column:1/-1;padding:28px 0}
+.contact.sent .done{display:block}
+.contact .done strong{display:block;font-size:22px;letter-spacing:-.02em;font-weight:600}
+.contact .done p{margin-top:8px}
+@media (max-width:860px){.cta.has-form{grid-template-columns:1fr;gap:32px}.contact{grid-template-columns:1fr}}
+
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:40px;padding-bottom:calc(40px + env(safe-area-inset-bottom));font-size:13px;color:var(--faint)}
 footer a:hover{color:var(--fg)}
 
