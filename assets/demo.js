@@ -14,7 +14,7 @@
   const $ = id => document.getElementById(id);
   const dlg = $('demo'), stage = $('d-stage'), dImg = $('d-img'), dTabs = $('d-tabs'), dView = $('d-view');
   const mq = matchMedia('(max-width:860px)');
-  let cur = null, idx = 0, part = 0, view = null, role = null;   /* view: null = según el dispositivo */
+  let fresh = false, cur = null, idx = 0, part = 0, view = null, role = null;   /* view: null = según el dispositivo */
 
   const isMobile = () => !!cur.demo.both && (view ? view === 'movil' : mq.matches);
   const mobileFor = s => s.only === 'm' || (s.only !== 'web' && isMobile());
@@ -42,7 +42,7 @@
     $('d-title').textContent = cur.name;
     controls();
     document.documentElement.style.overflow = 'hidden';
-    if (!dlg.open) dlg.showModal();
+    if (!dlg.open) { fresh = true; dlg.showModal(); }
     show(Math.max(0, screens().findIndex(s => s.id === o.screen)), true);
   }
 
@@ -55,6 +55,8 @@
     const scroll = !first && prev === idx && p !== part ? (p > part ? 'down' : 'up') : null;
     part = s.parts ? Math.max(0, Math.min(p, s.parts.length - 1)) : 0;
     const img = s.parts ? s.parts[part] : s.id, mob = mobileFor(s);
+    if (first || prev !== idx) document.dispatchEvent(new CustomEvent('demo:screen', { detail: { app: cur.id, screen: s.id, label: s.label, mobile: mob, first: fresh } })); fresh = false;
+
 
     pressed();
     stage.classList.toggle('phone', mob && !mq.matches);

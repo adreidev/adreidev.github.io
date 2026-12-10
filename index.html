@@ -1,135 +1,414 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AndreiDev — Software a medida</title>
-<meta name="description" content="Aplicaciones diseñadas alrededor de cada necesidad: gestión de servicios técnicos, finanzas y flotas. Por AndreiDev.">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
-<meta property="og:title" content="AndreiDev — Software a medida">
-<meta property="og:description" content="Aplicaciones diseñadas alrededor de cada necesidad.">
-<meta property="og:url" content="https://adreidev.github.io/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0a'/%3E%3Crect x='8' y='8' width='7' height='7' rx='1.5' fill='%23fff'/%3E%3Crect x='17' y='8' width='7' height='7' rx='1.5' fill='%23737373'/%3E%3Crect x='8' y='17' width='7' height='7' rx='1.5' fill='%23737373'/%3E%3Crect x='17' y='17' width='7' height='7' rx='1.5' fill='%23404040'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&family=Instrument+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="assets/base.css">
-<link rel="stylesheet" href="assets/demo.css">
-<style>
-/* Hero */
-.hero{padding:88px 0 72px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:56px;background:var(--border);border:1px solid var(--border);border-radius:16px;overflow:hidden}
-.step{background:var(--surface);padding:22px 24px}
-.step span{font:500 12px/1 var(--mono);color:var(--faint)}
-.step h3{font-size:15px;font-weight:600;letter-spacing:-.01em;margin-top:14px}
-.step p{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.55}
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>AndreiDev — Software a medida</title>
+    <meta
+      name="description"
+      content="Aplicaciones diseñadas alrededor de cada necesidad: gestión de servicios técnicos, finanzas y flotas. Por AndreiDev."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="theme-color"
+      content="#fafaf9"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#0b0b0c"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta property="og:title" content="AndreiDev — Software a medida" />
+    <meta
+      property="og:description"
+      content="Aplicaciones diseñadas alrededor de cada necesidad."
+    />
+    <meta property="og:url" content="https://adreidev.github.io/" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0a'/%3E%3Crect x='8' y='8' width='7' height='7' rx='1.5' fill='%23fff'/%3E%3Crect x='17' y='8' width='7' height='7' rx='1.5' fill='%23737373'/%3E%3Crect x='8' y='17' width='7' height='7' rx='1.5' fill='%23737373'/%3E%3Crect x='17' y='17' width='7' height='7' rx='1.5' fill='%23404040'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&family=Instrument+Sans:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="assets/base.css" />
+    <link rel="stylesheet" href="assets/demo.css" />
+    <style>
+      /* Hero */
+      .hero {
+        padding: 88px 0 72px;
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1px;
+        margin-top: 56px;
+        background: var(--border);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+      }
+      .step {
+        background: var(--surface);
+        padding: 22px 24px;
+      }
+      .step span {
+        font: 500 12px/1 var(--mono);
+        color: var(--faint);
+      }
+      .step h3 {
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        margin-top: 14px;
+      }
+      .step p {
+        font-size: 14px;
+        color: var(--muted);
+        margin-top: 4px;
+        line-height: 1.55;
+      }
 
-/* Section */
-.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--border);margin-bottom:28px}
-.sec-head h2{font-size:14px;font-weight:500;letter-spacing:0;color:var(--muted)}
-.sec-head span{font:500 13px var(--mono);color:var(--faint)}
+      /* Section */
+      .sec-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 28px;
+      }
+      .sec-head h2 {
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0;
+        color: var(--muted);
+      }
+      .sec-head span {
+        font: 500 13px var(--mono);
+        color: var(--faint);
+      }
 
-/* App cards */
-.apps{display:flex;flex-direction:column;gap:24px;list-style:none}
-.app{display:grid;grid-template-columns:minmax(300px,5fr) 7fr;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:border-color .2s,box-shadow .2s}
-.app:hover{border-color:var(--border-strong);box-shadow:0 18px 40px -24px rgb(0 0 0 / .18)}
-.app:nth-child(even) .info{order:2}
-.info{display:flex;flex-direction:column;padding:36px}
-.logo{width:48px;height:48px;border-radius:12px;box-shadow:0 0 0 1px var(--border),0 6px 14px -6px rgb(0 0 0 / .25)}
-.kicker{font:500 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-top:28px}
-.info h3{font-size:26px;font-weight:600;letter-spacing:-.03em;line-height:1.15;margin-top:8px}
-.info p{color:var(--muted);margin-top:10px;max-width:42ch}
-.info .chips{margin-top:auto;padding-top:28px}
+      /* App cards */
+      .apps {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        list-style: none;
+      }
+      .app {
+        display: grid;
+        grid-template-columns: minmax(300px, 5fr) 7fr;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--r);
+        overflow: hidden;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+      .app:hover {
+        border-color: var(--border-strong);
+        box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.18);
+      }
+      .app:nth-child(even) .info {
+        order: 2;
+      }
+      .info {
+        display: flex;
+        flex-direction: column;
+        padding: 36px;
+      }
+      .logo {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        box-shadow:
+          0 0 0 1px var(--border),
+          0 6px 14px -6px rgb(0 0 0 / 0.25);
+      }
+      .kicker {
+        font: 500 11.5px/1 var(--mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--faint);
+        margin-top: 28px;
+      }
+      .info h3 {
+        font-size: 26px;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1.15;
+        margin-top: 8px;
+      }
+      .info p {
+        color: var(--muted);
+        margin-top: 10px;
+        max-width: 42ch;
+      }
+      .info .chips {
+        margin-top: auto;
+        padding-top: 28px;
+      }
 
-.preview{position:relative;min-height:380px;overflow:hidden;isolation:isolate}
-.preview::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;
-  background-image:radial-gradient(rgb(255 255 255 / .22) 1px,transparent 1px);background-size:18px 18px;
-  -webkit-mask-image:radial-gradient(120% 90% at 0% 0%,#000 30%,transparent 75%);mask-image:radial-gradient(120% 90% at 0% 0%,#000 30%,transparent 75%)}
-.p-projekt{background:radial-gradient(90% 120% at 100% 0%,#1f5560 0%,transparent 60%),linear-gradient(150deg,#13222a,#0c171c)}
-.p-finstack{background:radial-gradient(90% 120% at 100% 0%,#60a5fa 0%,transparent 60%),linear-gradient(150deg,#2563eb,#1e3a9a)}
-.p-wrenk{background:radial-gradient(90% 120% at 100% 0%,#ffb37a 0%,transparent 55%),linear-gradient(150deg,#f26c22,#8a3307)}
-:root{--s:.52}
-.screen{position:absolute;top:44px;left:44px;width:1280px;max-width:none;height:auto;display:block;transform:scale(var(--s));transform-origin:0 0;
-  border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px rgb(0 0 0 / .12),0 40px 80px -20px rgb(0 0 0 / .45);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
-.app:hover .screen{transform:scale(var(--s)) translate(-10px,-10px)}
+      .preview {
+        position: relative;
+        min-height: 380px;
+        overflow: hidden;
+        isolation: isolate;
+      }
+      .preview::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        opacity: 0.5;
+        background-image: radial-gradient(
+          rgb(255 255 255 / 0.22) 1px,
+          transparent 1px
+        );
+        background-size: 18px 18px;
+        -webkit-mask-image: radial-gradient(
+          120% 90% at 0% 0%,
+          #000 30%,
+          transparent 75%
+        );
+        mask-image: radial-gradient(
+          120% 90% at 0% 0%,
+          #000 30%,
+          transparent 75%
+        );
+      }
+      .p-projekt {
+        background:
+          radial-gradient(90% 120% at 100% 0%, #1f5560 0%, transparent 60%),
+          linear-gradient(150deg, #13222a, #0c171c);
+      }
+      .p-finstack {
+        background:
+          radial-gradient(90% 120% at 100% 0%, #60a5fa 0%, transparent 60%),
+          linear-gradient(150deg, #2563eb, #1e3a9a);
+      }
+      .p-wrenk {
+        background:
+          radial-gradient(90% 120% at 100% 0%, #ffb37a 0%, transparent 55%),
+          linear-gradient(150deg, #f26c22, #8a3307);
+      }
+      :root {
+        --s: 0.52;
+      }
+      .screen {
+        position: absolute;
+        top: 44px;
+        left: 44px;
+        width: 1280px;
+        max-width: none;
+        height: auto;
+        display: block;
+        transform: scale(var(--s));
+        transform-origin: 0 0;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow:
+          0 0 0 1px rgb(0 0 0 / 0.12),
+          0 40px 80px -20px rgb(0 0 0 / 0.45);
+        transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      .app:hover .screen {
+        transform: scale(var(--s)) translate(-10px, -10px);
+      }
 
-.card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-@media (max-width:860px){
-  :root{--s:.48}
-  .hero{padding:56px 0 48px}
-  .steps{grid-template-columns:1fr;margin-top:40px}
-  .step{display:grid;grid-template-columns:28px 1fr;column-gap:8px;padding:18px 20px}
-  .step span{grid-row:span 2;padding-top:3px}
-  .step h3{margin-top:0}
-  .app{grid-template-columns:1fr}
-  .app .info,.app:nth-child(even) .info{order:2;padding:26px 24px 28px}
-  .preview{min-height:0;height:320px}
-  .screen{top:32px;left:24px;border-radius:22px}
-  .kicker{margin-top:22px}
-  .info .chips{padding-top:22px}
-}
-@media (max-width:400px){:root{--s:.44}}
-</style>
-</head>
-<body>
+      .card-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 22px;
+      }
+      @media (max-width: 860px) {
+        :root {
+          --s: 0.48;
+        }
+        .hero {
+          padding: 56px 0 48px;
+        }
+        .steps {
+          grid-template-columns: 1fr;
+          margin-top: 40px;
+        }
+        .step {
+          display: grid;
+          grid-template-columns: 28px 1fr;
+          column-gap: 8px;
+          padding: 18px 20px;
+        }
+        .step span {
+          grid-row: span 2;
+          padding-top: 3px;
+        }
+        .step h3 {
+          margin-top: 0;
+        }
+        .app {
+          grid-template-columns: 1fr;
+        }
+        .app .info,
+        .app:nth-child(even) .info {
+          order: 2;
+          padding: 26px 24px 28px;
+        }
+        .preview {
+          min-height: 0;
+          height: 320px;
+        }
+        .screen {
+          top: 32px;
+          left: 24px;
+          border-radius: 22px;
+        }
+        .kicker {
+          margin-top: 22px;
+        }
+        .info .chips {
+          padding-top: 22px;
+        }
+      }
+      @media (max-width: 400px) {
+        :root {
+          --s: 0.44;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="#" aria-label="AndreiDev, inicio"
+          ><span class="mark" aria-hidden="true"
+            ><i></i><i></i><i></i><i></i></span
+          ><span>andrei<b>dev</b></span></a
+        >
+        <a class="gh" href="https://github.com/adreidev" rel="me"
+          ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"
+            /></svg
+          ><span class="label">adreidev</span></a
+        >
+      </div>
+    </header>
 
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#" aria-label="AndreiDev, inicio"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>andrei<b>dev</b></span></a>
-    <a class="gh" href="https://github.com/adreidev" rel="me"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg><span class="label">adreidev</span></a>
-  </div>
-</header>
+    <main class="wrap">
+      <section class="hero">
+        <p class="eyebrow reveal">Software a medida</p>
+        <h1 class="reveal">
+          Cada necesidad merece su <em>propia herramienta.</em>
+        </h1>
+        <p class="lead reveal">
+          Diseño y desarrollo personalizado para cada autonomo o empresa. Se
+          analiza el problema, se busca una solución y se convierte en un
+          producto claro, fiable y listo para el día a día, sea cual sea el
+          sector.
+        </p>
+        <div class="steps reveal">
+          <div class="step">
+            <span>01</span>
+            <h3>Entender el problema</h3>
+            <p>
+              Antes del código: procesos, personas y lo que de verdad hace
+              falta.
+            </p>
+          </div>
+          <div class="step">
+            <span>02</span>
+            <h3>Diseñar la solución</h3>
+            <p>Interfaces que se entienden a la primera, sin manuales.</p>
+          </div>
+          <div class="step">
+            <span>03</span>
+            <h3>Hacerla crecer</h3>
+            <p>La herramienta evoluciona al ritmo de quien la usa.</p>
+          </div>
+        </div>
+      </section>
 
-<main class="wrap">
-  <section class="hero">
-    <p class="eyebrow reveal">Software a medida</p>
-    <h1 class="reveal">Cada necesidad merece su <em>propia herramienta.</em></h1>
-    <p class="lead reveal">Diseño y desarrollo personalizado para cada autonomo o empresa. Se analiza el problema, se busca una solución y se convierte en un producto claro, fiable y listo para el día a día, sea cual sea el sector.</p>
-    <div class="steps reveal">
-      <div class="step"><span>01</span><h3>Entender el problema</h3><p>Antes del código: procesos, personas y lo que de verdad hace falta.</p></div>
-      <div class="step"><span>02</span><h3>Diseñar la solución</h3><p>Interfaces que se entienden a la primera, sin manuales.</p></div>
-      <div class="step"><span>03</span><h3>Hacerla crecer</h3><p>La herramienta evoluciona al ritmo de quien la usa.</p></div>
-    </div>
-  </section>
+      <section aria-labelledby="work">
+        <div class="sec-head">
+          <h2 id="work">Trabajo seleccionado</h2>
+          <span id="count"></span>
+        </div>
+        <ul class="apps" id="apps"></ul>
+      </section>
 
-  <section aria-labelledby="work">
-    <div class="sec-head"><h2 id="work">Trabajo seleccionado</h2><span id="count"></span></div>
-    <ul class="apps" id="apps"></ul>
-  </section>
+      <section class="cta reveal">
+        <h2>
+          ¿Algo en tu día a día se resuelve con papel, hojas de cálculo o
+          mensajes?
+        </h2>
+        <p>
+          Ahí suele haber una aplicación esperando. Cuéntame el problema y lo
+          estudiamos.
+        </p>
+        <div class="actions">
+          <a class="btn" href="https://github.com/adreidev"
+            >Ver perfil en GitHub
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14M12 5l7 7-7 7" /></svg
+          ></a>
+        </div>
+      </section>
+    </main>
 
-  <section class="cta reveal">
-    <h2>¿Algo en tu día a día se resuelve con papel, hojas de cálculo o mensajes?</h2>
-    <p>Ahí suele haber una aplicación esperando. Cuéntame el problema y lo estudiamos.</p>
-    <div class="actions"><a class="btn" href="https://github.com/adreidev">Ver perfil en GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
-  </section>
-</main>
+    <footer>
+      <div class="wrap">
+        <span>© <span data-year></span> AndreiDev</span
+        ><a href="https://github.com/adreidev">github.com/adreidev</a>
+      </div>
+    </footer>
 
-<footer><div class="wrap"><span>© <span data-year></span> AndreiDev</span><a href="https://github.com/adreidev">github.com/adreidev</a></div></footer>
-
-<script src="assets/apps.js"></script>
-<script>
-const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
-document.getElementById('apps').innerHTML = APPS.map(a => `
+    <script src="assets/apps.js"></script>
+    <script>
+      const ARROW =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+      document.getElementById("apps").innerHTML = APPS.map(
+        (a) => `
   <li class="app reveal">
     <div class="info">
       <img class="logo" src="${a.logo}" alt="" width="48" height="48">
       <p class="kicker">${a.kicker}</p>
       <h3>${a.name}</h3>
       <p>${a.desc}</p>
-      <ul class="chips">${a.tags.map(t => `<li>${t}</li>`).join('')}</ul>
+      <ul class="chips">${a.tags.map((t) => `<li>${t}</li>`).join("")}</ul>
       <div class="card-actions">
-        ${a.demo ? `<button class="btn btn-dark" type="button" data-demo="${a.id}">Explorar demo ${ARROW}</button>` : ''}
-        ${a.page ? `<a class="btn btn-line" href="${a.page}">Cómo funciona</a>` : ''}
+        ${a.demo ? `<button class="btn btn-dark" type="button" data-demo="${a.id}">Explorar demo ${ARROW}</button>` : ""}
+        ${a.page ? `<a class="btn btn-line" href="${a.page}">Cómo funciona</a>` : ""}
       </div>
     </div>
-    <div class="preview p-${a.id}" role="img" aria-label="Captura de ${a.name} con datos de demostración"${a.demo ? ` data-demo="${a.id}"` : ''}>
+    <div class="preview p-${a.id}" role="img" aria-label="Captura de ${a.name} con datos de demostración"${a.demo ? ` data-demo="${a.id}"` : ""}>
       <img class="screen" src="img/shot-${a.id}.webp" alt="" width="1280" height="637" decoding="async" loading="lazy">
     </div>
-  </li>`).join('');
-document.getElementById('count').textContent = String(APPS.length).padStart(2, '0');
-</script>
-<script src="assets/demo.js"></script>
-</body>
+  </li>`,
+      ).join("");
+      document.getElementById("count").textContent = String(
+        APPS.length,
+      ).padStart(2, "0");
+    </script>
+    <script src="assets/demo.js"></script>
+    <script src="assets/stats.js"></script>
+  </body>
 </html>

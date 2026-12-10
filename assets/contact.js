@@ -45,7 +45,7 @@
         if (!r.ok || !res.success) throw new Error(res.message || r.status);
         form.reset(); say('');
         form.classList.add('sent');
-        if (window.goatcounter?.count) goatcounter.count({ path: 'contacto-enviado', title: form.dataset.subject, event: true });
+        document.dispatchEvent(new CustomEvent('contact:sent', { detail: { subject: form.dataset.subject } }));
       } catch {
         say('No se ha podido enviar. Inténtalo de nuevo en unos minutos.', true);
       } finally {
