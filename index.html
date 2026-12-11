@@ -347,30 +347,29 @@
         <ul class="apps" id="apps"></ul>
       </section>
 
-      <section class="cta reveal">
-        <h2>
-          ¿Algo en tu día a día se resuelve con papel, hojas de cálculo o
-          mensajes?
-        </h2>
-        <p>
-          Ahí suele haber una aplicación esperando. Cuéntame el problema y lo
-          estudiamos.
-        </p>
-        <div class="actions">
-          <a class="btn" href="https://github.com/adreidev"
-            >Ver perfil en GitHub
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M5 12h14M12 5l7 7-7 7" /></svg
-          ></a>
+      <section class="cta has-form reveal" id="contacto">
+        <div>
+          <h2>
+            ¿Algo en tu día a día se resuelve con papel, hojas de cálculo o
+            mensajes?
+          </h2>
+          <p>
+            Ahí suele haber una aplicación esperando. Cuéntame el problema y lo
+            estudiamos.
+          </p>
         </div>
+        <form class="contact" data-subject="Contacto desde andreidev" novalidate>
+          <label><span>Nombre</span><input name="name" autocomplete="name" required placeholder="Tu nombre"></label>
+          <label><span>Empresa <i>(opcional)</i></span><input name="empresa" autocomplete="organization" placeholder="Nombre de la empresa"></label>
+          <label class="full"><span>Email o teléfono</span><input name="contacto" autocomplete="email" required placeholder="Para poder responderte"></label>
+          <label class="full"><span>¿Qué te gustaría resolver?</span><textarea name="message" required placeholder="Cómo lo hacéis ahora y qué os hace perder tiempo"></textarea></label>
+          <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="consent full"><input type="checkbox" name="consent" required><span>Acepto que se usen estos datos solo para responder a mi consulta.</span></label>
+          <details class="full"><summary>Información sobre privacidad</summary><p>Responsable: Andrei (AndreiDev), particular. Finalidad: responder a tu mensaje; no se usan para nada más ni se ceden a terceros. El envío se gestiona a través de Web3Forms, que reenvía el mensaje por email. Los datos se conservan mientras dure la conversación. Puedes pedir acceso, rectificación o supresión respondiendo al mismo correo.</p></details>
+          <button class="btn" type="submit">Enviar mensaje <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+          <p class="status" role="status" aria-live="polite"></p>
+          <div class="done"><strong>Mensaje enviado.</strong><p>Gracias. Te respondo en 24–48 h.</p></div>
+        </form>
       </section>
     </main>
 
@@ -409,6 +408,7 @@
       ).padStart(2, "0");
     </script>
     <script src="assets/demo.js"></script>
+    <script src="assets/contact.js"></script>
     <script src="assets/stats.js"></script>
   </body>
 </html>
