@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wrenk — Control de flotas y mantenimiento · AndreiDev</title>
+<meta name="description" content="Repostajes, mantenimiento preventivo, seguros, documentación y coste real por kilómetro de cada vehículo de la flota, en una sola aplicación.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Wrenk — Lo que cuesta de verdad cada vehículo">
+<meta property="og:description" content="Consumo, coste por km, preventivos, ITV y seguros de toda la flota en un solo sitio.">
+<meta property="og:image" content="https://adreidev.github.io/img/shot-wrenk.webp">
+<meta property="og:url" content="https://adreidev.github.io/wrenk.html">
+<link rel="icon" href="img/lg-wrenk.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/base.css?v=4">
+<link rel="stylesheet" href="assets/demo.css">
+<link rel="stylesheet" href="assets/case.css">
+<style>:root{--accent:#e8621a;--stage-glow:#6b3517;--stage-a:#2a1b13;--stage-b:#140e0b}</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="AndreiDev, inicio"><span class="mark" aria-hidden="true"></span><span>andrei<b>dev</b></span></a>
+    <nav>
+      <a class="back" href="index.html#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Todas las apps</a>
+      <a class="gh" href="https://github.com/adreidev" rel="me"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg><span class="label">adreidev</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow reveal">Caso · Flotas y mantenimiento</p>
+    <div class="id reveal"><img src="img/lg-wrenk.svg" alt="" width="44" height="44"><b>Wrenk</b></div>
+    <h1 class="reveal">Lo que cuesta de verdad cada vehículo, <em>sin hojas de cálculo.</em></h1>
+    <p class="lead reveal">Wrenk reúne en una sola aplicación los repostajes, el mantenimiento, los seguros y la documentación de toda la flota. Calcula el consumo y el coste por kilómetro de cada vehículo, pone en el calendario lo que toca antes de que venza y compara el precio del combustible en tu zona.</p>
+    <div class="actions reveal">
+      <button class="btn btn-dark" type="button" data-demo="wrenk">Explorar la demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      <a class="btn btn-line" href="#recorrido">Cómo funciona</a>
+    </div>
+    <ul class="facts reveal">
+      <li>Coste por km y consumo de cada vehículo</li>
+      <li>Precios oficiales de combustible, dos veces al día</li>
+      <li>Funciona en el navegador</li>
+    </ul>
+    <button class="stagebox reveal" type="button" data-demo="wrenk" data-screen="panel" aria-label="Abrir la demo de Wrenk" style="border:0;width:100%;display:block;cursor:zoom-in">
+      <img src="img/demo/wrenk/panel.webp" alt="Panel de Wrenk con el gasto anual de la flota, kilómetros, coste por km y precios de combustible del día" width="2560" height="1274" fetchpriority="high">
+    </button>
+  </section>
+
+  <section class="section" id="recorrido">
+    <p class="sec-label reveal">La vida de un vehículo</p>
+    <h2 class="sec-title reveal">Del ticket de la gasolinera al coste real por kilómetro.</h2>
+    <p class="sec-sub reveal">Cada registro alimenta los cálculos: nada se suma a mano y cada vehículo tiene su historial completo.</p>
+    <ol class="flow">
+      <li class="reveal"><a href="#registro"><span class="n">01</span><h3>Se registra</h3><p>Repostaje, taller, seguro o peaje, con su kilometraje y su ticket.</p><span class="who">Registro</span></a></li>
+      <li class="reveal"><a href="#estadisticas"><span class="n">02</span><h3>Se calcula</h3><p>Consumo de lleno a lleno, precio frente a la media y coste por km.</p><span class="who">Automático</span></a></li>
+      <li class="reveal"><a href="#preventivos"><span class="n">03</span><h3>Se anticipa</h3><p>Preventivos, ITV y seguros con fecha, antes de que venzan.</p><span class="who">Calendario</span></a></li>
+      <li class="reveal"><a href="#panel"><span class="n">04</span><h3>Se decide</h3><p>Qué vehículo cuesta más por km y en qué se va el dinero.</p><span class="who">Panel</span></a></li>
+    </ol>
+  </section>
+
+  <section class="section" id="modulos" aria-label="Módulos">
+    <p class="sec-label reveal">Módulo a módulo</p>
+    <h2 class="sec-title reveal">Cada gasto y cada plazo, en su sitio.</h2>
+
+    <article class="mod" id="panel">
+      <div class="copy reveal">
+        <p class="tag"><i>01</i> Panel</p>
+        <div class="problem"><small>El problema</small><p>El gasto de la flota está repartido entre facturas, tickets y extractos. Hasta final de año nadie sabe cuánto ha costado ni qué vehículo se lleva más.</p></div>
+        <h2>El coste de toda la flota, comparado vehículo a vehículo.</h2>
+        <ul>
+          <li>{check}Gasto del año frente al anterior, kilómetros recorridos y coste por km</li>
+          <li>{check}Comparativa por vehículo: gasto, combustible, resto, €/km y consumo</li>
+          <li>{check}Gasto mes a mes y por tipo: repostaje, seguro, mantenimiento, neumáticos…</li>
+        </ul>
+        <button class="see" type="button" data-demo="wrenk" data-screen="panel">Verlo en la demo {arrow}</button>
+      </div>
+      <button class="shot reveal" type="button" data-demo="wrenk" data-screen="panel" aria-label="Abrir el Panel en la demo">
+        <img class="crop" style="--focus:45% 30%" src="img/demo/wrenk/panel-2.webp" alt="Comparativa de la flota con gasto, combustible, coste por km y consumo de cada vehículo" width="2560" height="1274" loading="lazy">
+        <span class="hint">Abrir en la demo</span>
+      </button>
+    </article>
+
+    <article class="mod" id="ficha">
+      <div class="copy reveal">
+        <p class="tag"><i>02</i> Vehículos y documentación</p>
+        <div class="problem"><small>El problema</small><p>Pólizas, permisos de circulación y fichas técnicas repartidos entre carpetas, cajones y correos. Cuando hacen falta, nadie los encuentra.</p></div>
+        <h2>Cada vehículo con su ficha, sus plazos y sus papeles.</h2>
+        <ul>
+          <li>{check}Odómetro, gasto total y preventivos activos de un vistazo</li>
+          <li>{check}Aseguradora, número de póliza y vencimiento del seguro en la ficha</li>
+          <li>{check}Permiso, ficha técnica, pólizas y facturas guardados junto al vehículo</li>
+        </ul>
+        <button class="see" type="button" data-demo="wrenk" data-screen="ficha">Verlo en la demo {arrow}</button>
+      </div>
+      <button class="shot reveal" type="button" data-demo="wrenk" data-screen="ficha" aria-label="Abrir la ficha de vehículo en la demo">
+        <img class="crop" style="--focus:35% 40%" src="img/demo/wrenk/ficha.webp" alt="Ficha de un vehículo con odómetro, gasto total, preventivos y datos del seguro" width="2560" height="1274" loading="lazy">
+        <span class="hint">Abrir en la demo</span>
+      </button>
+    </article>
+
+    <article class="mod" id="registro">
+      <div class="copy reveal">
+        <p class="tag"><i>03</i> Registro de gastos</p>
+        <div class="problem"><small>El problema</small><p>Los tickets se acumulan y se pasan a mano, si se pasan. Sin el kilometraje de cada repostaje no hay forma de saber el consumo real.</p></div>
+        <h2>Cada gasto con su fecha, su kilometraje y su ticket.</h2>
+        <ul>
+          <li>{check}Repostajes, taller, seguros, peajes, aparcamiento y limpieza en un solo historial</li>
+          <li>{check}En cada repostaje: litros, €/L, consumo del tramo y diferencia con la media</li>
+          <li>{check}La factura o el ticket adjunto al propio registro</li>
+        </ul>
+        <button class="see" type="button" data-demo="wrenk" data-screen="registro">Verlo en la demo {arrow}</button>
+      </div>
+      <button class="shot reveal" type="button" data-demo="wrenk" data-screen="registro" aria-label="Abrir el registro en la demo">
+        <img class="crop" style="--focus:45% 45%" src="img/demo/wrenk/registro.webp" alt="Historial de gastos de un vehículo con repostajes, consumo y diferencia frente a la media" width="2560" height="1274" loading="lazy">
+        <span class="hint">Abrir en la demo</span>
+      </button>
+    </article>
+
+    <article class="mod" id="preventivos">
+      <div class="copy reveal">
+        <p class="tag"><i>04</i> Mantenimiento preventivo</p>
+        <div class="problem"><small>El problema</small><p>El aceite, los filtros o la distribución se cambian cuando alguien se acuerda. O cuando ya hay una avería.</p></div>
+        <h2>Cada mantenimiento con su intervalo y su próxima fecha.</h2>
+        <ul>
+          <li>{check}Intervalos por kilómetros, por tiempo o lo que llegue antes</li>
+          <li>{check}Próxima fecha estimada con el ritmo de uso real del vehículo</li>
+          <li>{check}Último y próximo cambio, y lo que falta, en cada tarjeta</li>
+        </ul>
+        <button class="see" type="button" data-demo="wrenk" data-screen="preventivos">Verlo en la demo {arrow}</button>
+      </div>
+      <button class="shot reveal" type="button" data-demo="wrenk" data-screen="preventivos" aria-label="Abrir los preventivos en la demo">
+        <img class="crop" style="--focus:40% 40%" src="img/demo/wrenk/preventivos.webp" alt="Tarjetas de mantenimiento preventivo con intervalo, último cambio y próximo cambio estimado" width="2560" height="1274" loading="lazy">
+        <span class="hint">Abrir en la demo</span>
+      </button>
+    </article>
+
+    <article class="mod" id="calendario">
+      <div class="copy reveal">
+        <p class="tag"><i>05</i> Calendario</p>
+        <div class="problem"><small>El problema</small><p>La ITV o el seguro de un vehículo vencen y nadie lo tenía apuntado.</p></div>
+        <h2>ITV, seguros y preventivos de toda la flota en un calendario.</h2>
+        <ul>
+          <li>{check}Vencimientos y mantenimientos de todos los vehículos en una vista mensual</li>
+          <li>{check}Los registros hechos y lo que está por venir, en el mismo sitio</li>
+          <li>{check}Filtro por vehículo cuando solo interesa uno</li>
+        </ul>
+        <button class="see" type="button" data-demo="wrenk" data-screen="calendario">Verlo en la demo {arrow}</button>
+      </div>
+      <button class="shot reveal" type="button" data-demo="wrenk" data-screen="calendario" aria-label="Abrir el calendario en la demo">
+        <img class="crop" style="--focus:45% 60%" src="img/demo/wrenk/calendario.webp" alt="Calendario mensual con ITV, vencimientos de seguro y mantenimientos de varios vehículos" width="2560" height="1274" loading="lazy">
+        <span class="hint">Abrir en la demo</span>
+      </button>
+    </article>
+
+    <article class="mod" id="estadisticas">
+      <div class="copy reveal">
+        <p class="tag"><i>06</i> Estadísticas por vehículo</p>
+        <div class="problem"><small>El problema</small><p>Sin datos no hay forma de saber si un vehículo consume de más o si ya no compensa mantenerlo.</p></div>
+        <h2>Consumo real y coste por km, tramo a tramo y año a año.</h2>
+        <ul>
+          <li>{check}Consumo de cada tramo de lleno a lleno: cualquier pico se ve al momento</li>
+          <li>{check}Coste por km, ritmo de uso anual y lo ahorrado frente al precio medio</li>
+          <li>{check}Evolución por año de kilómetros, gasto, €/km y consumo</li>
+        </ul>
+        <button class="see" type="button" data-demo="wrenk" data-screen="estadisticas">Verlo en la demo {arrow}</button>
+      </div>
+      <button class="shot reveal" type="button" data-demo="wrenk" data-screen="estadisticas" aria-label="Abrir las estadísticas en la demo">
+        <img class="crop" style="--focus:45% 55%" src="img/demo/wrenk/estadisticas.webp" alt="Estadísticas de un vehículo con consumo medio, coste por km y gráfico de consumo por tramo" width="2560" height="1274" loading="lazy">
+        <span class="hint">Abrir en la demo</span>
+      </button>
+    </article>
+
+    <article class="mod" id="combustible">
+      <div class="copy reveal">
+        <p class="tag"><i>07</i> Precios de combustible</p>
+        <div class="problem"><small>El problema</small><p>Se reposta donde pilla, sin saber cuánto se paga de más frente a la gasolinera de al lado.</p></div>
+        <h2>Dónde y qué día sale más barato repostar.</h2>
+        <ul>
+          <li>{check}Precios oficiales del Ministerio, actualizados dos veces al día</li>
+          <li>{check}Gasolineras del municipio ordenadas por precio, con favoritas y búsqueda cercana</li>
+          <li>{check}Lo que pagaste en cada repostaje frente a la media y el mínimo de la zona</li>
+        </ul>
+        <button class="see" type="button" data-demo="wrenk" data-screen="combustible">Verlo en la demo {arrow}</button>
+      </div>
+      <button class="shot reveal" type="button" data-demo="wrenk" data-screen="combustible" aria-label="Abrir los precios de combustible en la demo">
+        <img class="crop" style="--focus:40% 70%" src="img/demo/wrenk/combustible-2.webp" alt="Evolución del precio del combustible en la zona con los repostajes propios y el mejor día para repostar" width="2560" height="1274" loading="lazy">
+        <span class="hint">Abrir en la demo</span>
+      </button>
+    </article>
+  </section>
+
+  <section class="cta has-form reveal" id="contacto">
+    <div>
+    <h2>¿Sabes cuánto te cuesta de verdad cada vehículo?</h2>
+    <p>Cuéntame cuántos vehículos gestionáis y cómo lo lleváis ahora, y te enseño cómo encajaría Wrenk en vuestro caso.</p>
+    <div class="actions">
+      <button class="btn" type="button" data-demo="wrenk">Explorar la demo completa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      <a class="btn btn-ghost" href="index.html#work">Ver otras aplicaciones</a>
+    </div>
+    </div>
+    <form class="contact" data-subject="Contacto desde Wrenk" novalidate>
+      <label><span>Nombre</span><input name="name" autocomplete="name" required placeholder="Tu nombre"></label>
+      <label><span>Empresa <i>(opcional)</i></span><input name="empresa" autocomplete="organization" placeholder="Nombre de la empresa"></label>
+      <label class="full"><span>Email o teléfono</span><input name="contacto" autocomplete="email" required placeholder="Para poder responderte"></label>
+      <label class="full"><span>¿Qué te gustaría resolver?</span><textarea name="message" required placeholder="Cómo lo hacéis ahora y qué os hace perder tiempo"></textarea></label>
+      <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="consent full"><input type="checkbox" name="consent" required><span>Acepto que se usen estos datos solo para responder a mi consulta.</span></label>
+      <details class="full"><summary>Información sobre privacidad</summary><p>Responsable: Andrei (AndreiDev), particular. Finalidad: responder a tu mensaje; no se usan para nada más ni se ceden a terceros. El envío se gestiona a través de Web3Forms, que reenvía el mensaje por email. Los datos se conservan mientras dure la conversación. Puedes pedir acceso, rectificación o supresión respondiendo al mismo correo.</p></details>
+      <button class="btn" type="submit">Enviar mensaje <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      <p class="status" role="status" aria-live="polite"></p>
+      <div class="done"><strong>Mensaje enviado.</strong><p>Gracias. Te respondo lo antes posible.</p></div>
+    </form>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© <span data-year></span> AndreiDev · Wrenk</span><a href="https://github.com/adreidev">github.com/adreidev</a></div></footer>
+
+<script src="assets/apps.js"></script>
+<script>
+/* Iconos de las listas y enlaces */
+const ICON = {
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+  arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>',
+};
+document.querySelectorAll('.mod').forEach(m => { m.innerHTML = m.innerHTML.replace(/\{(check|arrow)\}/g, (_, k) => ICON[k]); });
+</script>
+<script src="assets/demo.js"></script>
+<script src="assets/contact.js"></script>
+<script src="assets/stats.js"></script>
+</body>
+</html>
