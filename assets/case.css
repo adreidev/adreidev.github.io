@@ -94,3 +94,11 @@
   .phones img:nth-child(2){margin-top:32px}
   .plans{grid-template-columns:1fr}
 }
+
+/* Móvil superpuesto a una captura de escritorio (apps con versión web y móvil).
+   Va a la izquierda, sobre la barra lateral, para no tapar el contenido. */
+.stagebox img.phone,.shot img.phone{position:absolute;left:4%;bottom:0;width:15%;height:auto;border-radius:22px 22px 0 0;box-shadow:0 0 0 1px rgb(255 255 255 / .12),0 0 0 6px #18181b,0 24px 60px -20px rgb(0 0 0 / .7)}
+.shot img.phone{left:5%;width:19%}
+@media (max-width:860px){
+  .stagebox img.phone,.shot img.phone{width:21%;border-radius:14px 14px 0 0;box-shadow:0 0 0 1px rgb(255 255 255 / .12),0 0 0 4px #18181b}
+}

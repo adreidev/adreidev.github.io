@@ -59,36 +59,74 @@ const APPS = [
   { id:'finstack', name:'FinStack', logo:'img/lg-finstack.svg', kicker:'Finanzas personales',
     desc:'Una visión completa del dinero: patrimonio, cuentas y movimientos, con los cobros y pagos de los próximos 30 días para decidir antes de que pasen.',
     tags:['Patrimonio','Previsión','Presupuestos','Informes'],
-    /* Capturas en img/demo/finstack/<id>.webp. Zonas clicables en píxeles de la captura: [x, y, ancho, alto]. */
+    page:'finstack.html',
+    /* Capturas en img/demo/finstack/<id>.webp y m/<id>.webp. Zonas clicables en píxeles de la captura: [x, y, ancho, alto].
+       mparts: tramos de la versión móvil cuando no coinciden con los de escritorio. */
     demo:{ w:2560, h:1274, both:true,
       screens:[
         { id:'acceso', label:'Inicio', only:'web' },
-        { id:'dashboard', label:'Dashboard' }, { id:'transacciones', label:'Transacciones' },
-        { id:'cuentas', label:'Cuentas' }, { id:'informes', label:'Informes' },
-        { id:'presupuestos', label:'Presupuestos' }, { id:'objetivos', label:'Objetivos' },
-        { id:'recurrentes', label:'Recurrentes' },
+        { id:'dashboard', label:'Panel' },
+        { id:'transacciones', label:'Movimientos' }, { id:'revisar', label:'Por revisar' },
+        { id:'nueva', label:'Nueva transacción' },
+        { id:'cuentas', label:'Cuentas' }, { id:'cuenta', label:'Detalle de cuenta' },
+        { id:'importar', label:'Importar extracto' },
+        { id:'informes', label:'Informes', parts:['informes','informes-2','informes-3'], mparts:['informes','informes-2'] },
+        { id:'presupuestos', label:'Presupuestos', parts:['presupuestos','presupuestos-2'] },
+        { id:'objetivos', label:'Objetivos', parts:['objetivos','objetivos-2'] },
+        { id:'recurrentes', label:'Recurrentes', parts:['recurrentes','recurrentes-2','recurrentes-3'], mparts:['recurrentes','recurrentes-2'] },
       ],
       hot:[
         { to:'dashboard',     r:[2198,32,186,64],  on:['acceso'] },
         { to:'dashboard',     r:[176,931,226,88],  on:['acceso'] },
-        { to:'dashboard',     r:[32,144,448,64],   not:['acceso'] },
-        { to:'transacciones', r:[32,216,448,64],   not:['acceso'] },
-        { to:'cuentas',       r:[32,288,448,64],   not:['acceso'] },
-        { to:'informes',      r:[32,360,448,64],   not:['acceso'] },
-        { to:'presupuestos',  r:[32,432,448,64],   not:['acceso'] },
+        /* Barra lateral */
+        { to:'dashboard',     r:[32,144,448,64],   not:['acceso','nueva'] },
+        { to:'transacciones', r:[32,216,448,64],   not:['acceso','nueva'] },
+        { to:'cuentas',       r:[32,288,448,64],   not:['acceso','nueva'] },
+        { to:'informes',      r:[32,360,448,64],   not:['acceso','nueva'] },
+        { to:'presupuestos',  r:[32,432,448,64],   not:['acceso','nueva'] },
+        /* Panel */
+        { to:'recurrentes',   r:[2340,680,130,50],   on:['dashboard'] },
+        /* Movimientos */
+        { to:'revisar',       r:[918,298,212,52],    on:['transacciones'] },
+        { to:'transacciones', r:[812,298,102,52],    on:['revisar'] },
+        { to:'nueva',         r:[2062,192,186,80],   on:['transacciones','revisar'] },
+        { to:'transacciones', r:[2480,16,64,64],     on:['nueva'] },
+        { to:'transacciones', r:[2176,1170,182,72],  on:['nueva'] },
+        /* Cuentas */
+        { to:'cuenta',        r:[1214,378,628,478],  on:['cuentas'] },
+        { to:'importar',      r:[2166,318,288,58],   on:['cuenta'] },
+        { to:'cuentas',       r:[560,196,240,36],    on:['cuenta'] },
+        { to:'cuentas',       r:[600,56,124,48],     on:['cuenta','importar'] },
+        { to:'cuenta',        r:[560,196,214,36],    on:['importar'] },
+        /* Planificación */
         { to:'presupuestos',  r:[570,274,242,64],  on:['presupuestos','objetivos','recurrentes'] },
         { to:'objetivos',     r:[818,274,188,64],  on:['presupuestos','objetivos','recurrentes'] },
         { to:'recurrentes',   r:[1012,274,224,64], on:['presupuestos','objetivos','recurrentes'] },
         { to:'presupuestos',  r:[2262,186,232,56], on:['informes'] },
       ],
-      /* Versión móvil: img/demo/finstack/m/<id>.webp */
+      /* Versión móvil: img/demo/finstack/m/<id>.webp (coordenadas a 1320×2868) */
       m:{ w:1320, h:2868,
         hot:[
-          { to:'dashboard',     r:[0,2677,220,191] },
-          { to:'transacciones', r:[220,2677,220,191] },
-          { to:'cuentas',       r:[440,2677,220,191] },
-          { to:'informes',      r:[660,2677,220,191] },
-          { to:'presupuestos',  r:[880,2677,220,191] },
+          /* Barra inferior */
+          { to:'dashboard',     r:[0,2677,220,191],   not:['nueva'] },
+          { to:'transacciones', r:[220,2677,220,191], not:['nueva'] },
+          { to:'cuentas',       r:[440,2677,220,191], not:['nueva'] },
+          { to:'informes',      r:[660,2677,220,191], not:['nueva'] },
+          { to:'presupuestos',  r:[880,2677,220,191], not:['nueva'] },
+          /* Panel */
+          { to:'recurrentes',   r:[1048,996,168,78],   on:['dashboard'] },
+          /* Movimientos */
+          { to:'revisar',       r:[217,401,313,78],    on:['transacciones'] },
+          { to:'transacciones', r:[57,401,150,78],     on:['revisar'] },
+          { to:'nueva',         r:[1108,2464,160,155], on:['transacciones','revisar'] },
+          { to:'transacciones', r:[1203,39,78,78],     on:['nueva'] },
+          { to:'transacciones', r:[743,2712,267,109],  on:['nueva'] },
+          /* Cuentas */
+          { to:'cuenta',        r:[49,1185,1222,647],  on:['cuentas'] },
+          { to:'importar',      r:[776,430,432,88],    on:['cuenta'] },
+          { to:'cuentas',       r:[47,246,355,52],     on:['cuenta'] },
+          { to:'cuenta',        r:[47,246,316,52],     on:['importar'] },
+          /* Planificación */
           { to:'presupuestos',  r:[63,386,340,96],  on:['presupuestos','objetivos','recurrentes'] },
           { to:'objetivos',     r:[412,386,257,96], on:['presupuestos','objetivos','recurrentes'] },
           { to:'recurrentes',   r:[680,386,307,96], on:['presupuestos','objetivos','recurrentes'] },

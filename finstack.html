@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FinStack — Finanzas personales con previsión a 30 días · AndreiDev</title>
+<meta name="description" content="FinStack registra e importa los movimientos de cada cuenta, los categoriza con reglas y calcula el flujo por categoría, los presupuestos del mes y los cobros y pagos de los próximos 30 días.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="FinStack — Saldo disponible, previsión a 30 días y flujo de dinero">
+<meta property="og:description" content="Movimientos importados del banco, reglas de categorización, presupuestos, recurrentes y objetivos, en el ordenador y en el móvil.">
+<meta property="og:image" content="https://adreidev.github.io/img/shot-finstack.webp">
+<meta property="og:url" content="https://adreidev.github.io/finstack.html">
+<link rel="icon" href="img/lg-finstack.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/base.css?v=4">
+<link rel="stylesheet" href="assets/demo.css">
+<link rel="stylesheet" href="assets/case.css">
+<style>:root{--accent:#2563eb;--stage-glow:#60a5fa;--stage-a:#2563eb;--stage-b:#1e3a9a}</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="AndreiDev, inicio"><span class="mark" aria-hidden="true"></span><span>andrei<b>dev</b></span></a>
+    <nav>
+      <a class="back" href="index.html#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Todas las apps</a>
+      <a class="gh" href="https://github.com/adreidev" rel="me"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg><span class="label">adreidev</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow reveal">Caso · Finanzas personales</p>
+    <div class="id reveal"><img src="img/lg-finstack.svg" alt="" width="44" height="44"><b>FinStack</b></div>
+    <h1 class="reveal">Saldo disponible, previsión a 30 días y flujo de dinero <em>de todas tus cuentas.</em></h1>
+    <p class="lead reveal">FinStack registra los movimientos de cada cuenta, a mano o importando el extracto del banco, y los categoriza con reglas. Con eso calcula el flujo de entradas y salidas, el gasto comprometido del mes y los cobros y pagos previstos para los próximos 30 días. Funciona en el navegador del ordenador y del móvil.</p>
+    <div class="actions reveal">
+      <button class="btn btn-dark" type="button" data-demo="finstack">Explorar la demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      <a class="btn btn-line" href="#recorrido">Cómo funciona</a>
+    </div>
+    <ul class="facts reveal">
+      <li>Extractos de CaixaBank y Santander en Excel o CSV</li>
+      <li>Previsión de cobros y pagos a 30 días</li>
+      <li>Ordenador y móvil</li>
+    </ul>
+    <button class="stagebox reveal" type="button" data-demo="finstack" data-screen="informes" aria-label="Abrir la demo de FinStack" style="border:0;width:100%;display:block;cursor:zoom-in">
+      <img src="img/demo/finstack/informes-2.webp" alt="Informe de FinStack con las entradas y salidas del año por categoría" width="2560" height="1274" fetchpriority="high">
+      <img class="phone" src="img/demo/finstack/m/dashboard.webp" alt="Panel de FinStack en el móvil con el saldo disponible y los próximos 30 días" width="510" height="1108">
+    </button>
+  </section>
+
+  <section class="section" id="recorrido">
+    <p class="sec-label reveal">La vida de un movimiento</p>
+    <h2 class="sec-title reveal">Qué hace FinStack con cada movimiento.</h2>
+    <p class="sec-sub reveal">Cada movimiento queda asociado a una cuenta, una categoría y un beneficiario. Con eso se calculan los informes, los presupuestos y la previsión.</p>
+    <ol class="flow">
+      <li class="reveal"><a href="#importar"><span class="n">01</span><h3>Entra</h3><p>Se registra a mano o llega en el extracto del banco, en Excel o CSV.</p><span class="who">Registro</span></a></li>
+      <li class="reveal"><a href="#movimientos"><span class="n">02</span><h3>Se categoriza</h3><p>Las reglas asignan la categoría; lo que no encaja queda en «Por revisar».</p><span class="who">Reglas</span></a></li>
+      <li class="reveal"><a href="#recurrentes"><span class="n">03</span><h3>Se prevé</h3><p>Las recurrentes alimentan los cobros y pagos de los próximos 30 días.</p><span class="who">Previsión</span></a></li>
+      <li class="reveal"><a href="#informes"><span class="n">04</span><h3>Se analiza</h3><p>Flujo por categoría, tasa de ahorro y comparación con el año anterior.</p><span class="who">Informes</span></a></li>
+    </ol>
+  </section>
+
+  <section class="section" id="modulos" aria-label="Módulos">
+    <p class="sec-label reveal">Módulo a módulo</p>
+    <h2 class="sec-title reveal">Siete módulos sobre los mismos movimientos.</h2>
+
+    <article class="mod" id="informes">
+      <div class="copy reveal">
+        <p class="tag"><i>01</i> Informes</p>
+        <div class="problem"><small>El problema</small><p>Sin agrupar los movimientos no se sabe en qué se va el dinero ni si se ahorra más o menos que el año anterior.</p></div>
+        <h2>Entradas y salidas por categoría, con la tasa de ahorro del periodo.</h2>
+        <ul>
+          <li>{check}Diagrama de entradas y salidas por categoría; las transferencias entre cuentas no cuentan</li>
+          <li>{check}Entradas, salidas, flujo neto y tasa de ahorro frente al mismo periodo del año anterior</li>
+          <li>{check}Resumen del periodo: qué categorías concentran el gasto y cuáles suben o bajan</li>
+        </ul>
+        <button class="see" type="button" data-demo="finstack" data-screen="informes">Verlo en la demo {arrow}</button>
+      </div>
+      <button class="shot reveal" type="button" data-demo="finstack" data-screen="informes" aria-label="Abrir los informes en la demo">
+        <img class="crop" style="--focus:45% 40%" src="img/demo/finstack/informes.webp" alt="Flujo de dinero del año con entradas, salidas, flujo neto y tasa de ahorro" width="2560" height="1274" loading="lazy">
+        <span class="hint">Abrir en la demo</span>
+      </button>
+    </article>
+
+    <article class="mod" id="panel">
+      <div class="copy reveal">
+        <p class="tag"><i>02</i> Panel</p>
+        <div class="problem"><small>El problema</small><p>El saldo del banco no dice cuánto queda libre después de los pagos que vienen.</p></div>
+        <h2>Disponible, patrimonio neto y lo que entra y sale en los próximos 30 días.</h2>
+        <ul>
+          <li>{check}Disponible y patrimonio neto, con lo ahorrado en el mes en curso</li>
+          <li>{check}Cobros y pagos previstos de los próximos 30 días</li>
+          <li>{check}Avisos de subidas de precio y de cargos periódicos sin registrar</li>
+        </ul>
+        <button class="see" type="button" data-demo="finstack" data-screen="dashboard">Verlo en la demo {arrow}</button>
+      </div>
+      <button class="shot reveal" type="button" data-demo="finstack" data-screen="dashboard" aria-label="Abrir el Panel en la demo">
+        <img class="crop" style="--focus:40% 40%" src="img/demo/finstack/dashboard.webp" alt="Panel con saldo disponible, patrimonio neto, ingresos, gastos y próximos 30 días" width="2560" height="1274" loading="lazy">
+        <span class="hint">Abrir en la demo</span>
+      </button>
+    </article>
+
+    <article class="mod" id="recurrentes">
+      <div class="copy reveal">
+        <p class="tag"><i>03</i> Recurrentes y previsión</p>
+        <div class="problem"><small>El problema</small><p>Las suscripciones suben de precio sin avisar y los cargos periódicos se acumulan sin que nadie los tenga apuntados.</p></div>
+        <h2>Subidas de precio y cargos periódicos detectados en los movimientos reales.</h2>
+        <ul>
+          <li>{check}Compara el último cargo con el importe previsto: Netflix de 13,99 € a 15,99 €, +14,3 %</li>
+          <li>{check}Encuentra pagos que se repiten con el mismo importe y calcula su coste anual</li>
+          <li>{check}Vincula cada recurrente prevista con el movimiento real del banco</li>
+        </ul>
+        <button class="see" type="button" data-demo="finstack" data-screen="recurrentes">Verlo en la demo {arrow}</button>
+      </div>
+      <button class="shot reveal" type="button" data-demo="finstack" data-screen="recurrentes" aria-label="Abrir las recurrentes en la demo">
+        <img class="crop" style="--focus:40% 55%" src="img/demo/finstack/recurrentes.webp" alt="Recurrentes con una subida de precio detectada y cargos periódicos sin registrar" width="2560" height="1274" loading="lazy">
+        <img class="phone" src="img/demo/finstack/m/recurrentes.webp" alt="" width="510" height="1108" loading="lazy">
+        <span class="hint">Abrir en la demo</span>
+      </button>
+    </article>
+
+    <article class="mod" id="movimientos">
+      <div class="copy reveal">
+        <p class="tag"><i>04</i> Movimientos y reglas</p>
+        <div class="problem"><small>El problema</small><p>Categorizar cada movimiento a mano no se mantiene, y los que se quedan sin categoría falsean los informes.</p></div>
+        <h2>Reglas de categorización y una lista de movimientos por revisar.</h2>
+        <ul>
+          <li>{check}Movimientos por día con categoría, cuenta, beneficiario y etiquetas</li>
+          <li>{check}Las reglas categorizan al guardar o al aplicarlas sobre los pendientes</li>
+          <li>{check}«Por revisar» reúne los movimientos sin categoría o sin la descripción que exige el comercio</li>
+        </ul>
+        <button class="see" type="button" data-demo="finstack" data-screen="revisar">Verlo en la demo {arrow}</button>
+      </div>
+      <button class="shot reveal" type="button" data-demo="finstack" data-screen="revisar" aria-label="Abrir los movimientos por revisar en la demo">
+        <img class="crop" style="--focus:45% 35%" src="img/demo/finstack/revisar.webp" alt="Movimientos por revisar con el botón de aplicar reglas" width="2560" height="1274" loading="lazy">
+        <img class="phone" src="img/demo/finstack/m/transacciones.webp" alt="" width="510" height="1108" loading="lazy">
+        <span class="hint">Abrir en la demo</span>
+      </button>
+    </article>
+
+    <article class="mod" id="importar">
+      <div class="copy reveal">
+        <p class="tag"><i>05</i> Cuentas e importación</p>
+        <div class="problem"><small>El problema</small><p>Pasar a mano cada movimiento del banco lleva tiempo y acaba dejándose.</p></div>
+        <h2>Extractos de CaixaBank y Santander importados en cada cuenta.</h2>
+        <ul>
+          <li>{check}Archivo Excel o CSV exportado desde la app del banco, de hasta 5 MB</li>
+          <li>{check}Los movimientos se revisan antes de guardarse</li>
+          <li>{check}Saldo de cada cuenta y sus movimientos filtrados por gastos, ingresos o transferencias</li>
+        </ul>
+        <button class="see" type="button" data-demo="finstack" data-screen="cuenta">Verlo en la demo {arrow}</button>
+      </div>
+      <button class="shot reveal" type="button" data-demo="finstack" data-screen="cuenta" aria-label="Abrir el detalle de cuenta en la demo">
+        <img class="crop" style="--focus:50% 30%" src="img/demo/finstack/cuenta.webp" alt="Detalle de una cuenta con saldo, botón de importar extracto y movimientos" width="2560" height="1274" loading="lazy">
+        <span class="hint">Abrir en la demo</span>
+      </button>
+    </article>
+
+    <article class="mod" id="presupuestos">
+      <div class="copy reveal">
+        <p class="tag"><i>06</i> Presupuestos</p>
+        <div class="problem"><small>El problema</small><p>Un presupuesto que solo mira lo gastado no cuenta los pagos fijos que aún no han llegado.</p></div>
+        <h2>Gasto comprometido, ahorro real y margen del mes.</h2>
+        <ul>
+          <li>{check}Presupuesto por categoría, mensual o anual, con el sobrante arrastrado al mes siguiente</li>
+          <li>{check}Gasto comprometido: presupuestos más recurrentes que no tienen presupuesto</li>
+          <li>{check}Aportaciones a los objetivos de ahorro dentro del mismo mes</li>
+        </ul>
+        <button class="see" type="button" data-demo="finstack" data-screen="presupuestos">Verlo en la demo {arrow}</button>
+      </div>
+      <button class="shot reveal" type="button" data-demo="finstack" data-screen="presupuestos" aria-label="Abrir los presupuestos en la demo">
+        <img class="crop" style="--focus:45% 50%" src="img/demo/finstack/presupuestos.webp" alt="Presupuestos del mes con ingresos, gasto comprometido, ahorro real y aportaciones a objetivos" width="2560" height="1274" loading="lazy">
+        <span class="hint">Abrir en la demo</span>
+      </button>
+    </article>
+
+    <article class="mod" id="objetivos">
+      <div class="copy reveal">
+        <p class="tag"><i>07</i> Deudas y ahorro</p>
+        <div class="problem"><small>El problema</small><p>El coste real de un préstamo no se ve en la cuota mensual.</p></div>
+        <h2>Coste total de cada préstamo y fecha estimada de cada objetivo de ahorro.</h2>
+        <ul>
+          <li>{check}Capital pendiente, intereses pagados y por pagar, TIN y TAE</li>
+          <li>{check}Coste total del préstamo y lo que se paga por cada euro prestado</li>
+          <li>{check}Objetivos de ahorro con aportación mensual, ritmo real y fecha estimada a ese ritmo</li>
+        </ul>
+        <button class="see" type="button" data-demo="finstack" data-screen="objetivos">Verlo en la demo {arrow}</button>
+      </div>
+      <button class="shot reveal" type="button" data-demo="finstack" data-screen="objetivos" aria-label="Abrir los objetivos en la demo">
+        <img class="crop" style="--focus:45% 60%" src="img/demo/finstack/objetivos.webp" alt="Préstamos con capital pendiente, intereses, TIN, TAE y coste total" width="2560" height="1274" loading="lazy">
+        <span class="hint">Abrir en la demo</span>
+      </button>
+    </article>
+  </section>
+
+  <section class="cta has-form reveal" id="contacto">
+    <div>
+    <h2>Probarlo con tus propias cuentas.</h2>
+    <p>Indica qué bancos usas y cómo llevas hoy las cuentas. Respondo con una propuesta concreta.</p>
+    <div class="actions">
+      <button class="btn" type="button" data-demo="finstack">Explorar la demo completa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      <a class="btn btn-ghost" href="index.html#work">Ver otras aplicaciones</a>
+    </div>
+    </div>
+    <form class="contact" data-subject="Contacto desde FinStack" novalidate>
+      <label><span>Nombre</span><input name="name" autocomplete="name" required placeholder="Tu nombre"></label>
+      <label><span>Empresa <i>(opcional)</i></span><input name="empresa" autocomplete="organization" placeholder="Nombre de la empresa"></label>
+      <label class="full"><span>Email o teléfono</span><input name="contacto" autocomplete="email" required placeholder="Para poder responderte"></label>
+      <label class="full"><span>¿Qué te gustaría resolver?</span><textarea name="message" required placeholder="Cómo lo hacéis ahora y qué os hace perder tiempo"></textarea></label>
+      <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="consent full"><input type="checkbox" name="consent" required><span>Acepto que se usen estos datos solo para responder a mi consulta.</span></label>
+      <details class="full"><summary>Información sobre privacidad</summary><p>Responsable: Andrei (AndreiDev), particular. Finalidad: responder a tu mensaje; no se usan para nada más ni se ceden a terceros. El envío se gestiona a través de Web3Forms, que reenvía el mensaje por email. Los datos se conservan mientras dure la conversación. Puedes pedir acceso, rectificación o supresión respondiendo al mismo correo.</p></details>
+      <button class="btn" type="submit">Enviar mensaje <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      <p class="status" role="status" aria-live="polite"></p>
+      <div class="done"><strong>Mensaje enviado.</strong><p>Gracias. Te respondo lo antes posible.</p></div>
+    </form>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© <span data-year></span> AndreiDev · FinStack</span><a href="https://github.com/adreidev">github.com/adreidev</a></div></footer>
+
+<script src="assets/apps.js"></script>
+<script>
+/* Iconos de las listas y enlaces */
+const ICON = {
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+  arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>',
+};
+document.querySelectorAll('.mod').forEach(m => { m.innerHTML = m.innerHTML.replace(/\{(check|arrow)\}/g, (_, k) => ICON[k]); });
+</script>
+<script src="assets/demo.js"></script>
+<script src="assets/contact.js"></script>
+<script src="assets/stats.js"></script>
+</body>
+</html>

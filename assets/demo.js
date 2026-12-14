@@ -20,6 +20,7 @@
   const mobileFor = s => s.only === 'm' || (s.only !== 'web' && isMobile());
   const layout = s => mobileFor(s) ? { ...cur.demo.m, dir:`img/demo/${cur.id}/m/` } : { ...cur.demo, dir:`img/demo/${cur.id}/` };
   const roleOf = s => s.role || cur.demo.roles?.[0].id;
+  const partsOf = s => s && ((mobileFor(s) && s.mparts) || s.parts);   /* mparts: tramos propios de la versión móvil */
   const screens = () => cur.demo.screens.filter(s => (!cur.demo.roles || roleOf(s) === role) && !(s.only === 'web' && isMobile()));
   const keep = () => { const id = screens()[idx]?.id; return () => Math.max(0, screens().findIndex(s => s.id === id)); };
 
@@ -50,11 +51,12 @@
     const d = cur.demo, S = screens(), prev = idx, s = S[idx = (k + S.length) % S.length], L = layout(s);
     if (first) {
       dTabs.innerHTML = S.map((t, j) => `<button type="button" data-k="${j}">${t.label}</button>`).join('');
-      S.flatMap(t => (t.parts || [t.id]).map(id => src(layout(t), id))).forEach(u => { new Image().src = u; });
+      S.flatMap(t => (partsOf(t) || [t.id]).map(id => src(layout(t), id))).forEach(u => { new Image().src = u; });
     }
     const scroll = !first && prev === idx && p !== part ? (p > part ? 'down' : 'up') : null;
-    part = s.parts ? Math.max(0, Math.min(p, s.parts.length - 1)) : 0;
-    const img = s.parts ? s.parts[part] : s.id, mob = mobileFor(s);
+    const P = partsOf(s);
+    part = P ? Math.max(0, Math.min(p, P.length - 1)) : 0;
+    const img = P ? P[part] : s.id, mob = mobileFor(s);
     if (first || prev !== idx) document.dispatchEvent(new CustomEvent('demo:screen', { detail: { app: cur.id, screen: s.id, label: s.label, mobile: mob, first: fresh } })); fresh = false;
 
 
@@ -79,10 +81,10 @@
       };
       stage.appendChild(b);
     });
-    if (s.parts) {
-      const last = part === s.parts.length - 1, m = document.createElement('button');
+    if (P) {
+      const last = part === P.length - 1, m = document.createElement('button');
       m.type = 'button'; m.className = 'd-more';
-      m.innerHTML = `${ARROW}<path d="${last ? 'm18 15-6-6-6 6' : 'm6 9 6 6 6-6'}"/></svg>${last ? 'Volver arriba' : 'Desplazar'} <span>${part + 1}/${s.parts.length}</span>`;
+      m.innerHTML = `${ARROW}<path d="${last ? 'm18 15-6-6-6 6' : 'm6 9 6 6 6-6'}"/></svg>${last ? 'Volver arriba' : 'Desplazar'} <span>${part + 1}/${P.length}</span>`;
       m.onclick = () => show(idx, false, last ? 0 : part + 1);
       stage.appendChild(m);
     }
@@ -101,11 +103,11 @@
   /* Rueda: recorre las pantallas largas por tramos */
   let wheelLock = 0;
   stage.addEventListener('wheel', e => {
-    const s = cur && screens()[idx]; if (!s?.parts) return;
+    const s = cur && screens()[idx], P = partsOf(s); if (!P) return;
     e.preventDefault();
     if (Date.now() < wheelLock || Math.abs(e.deltaY) < 20) return;
     const p = part + (e.deltaY > 0 ? 1 : -1);
-    if (p < 0 || p >= s.parts.length) return;
+    if (p < 0 || p >= P.length) return;
     wheelLock = Date.now() + 600; show(idx, false, p);
   }, { passive:false });
 
@@ -114,7 +116,7 @@
   stage.addEventListener('touchstart', e => { t0 = e.touches[0]; }, { passive:true });
   stage.addEventListener('touchend', e => {
     if (!t0) return; const t = e.changedTouches[0], dx = t.clientX - t0.clientX, dy = t.clientY - t0.clientY; t0 = null;
-    const sp = screens()[idx].parts;
+    const sp = partsOf(screens()[idx]);
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(idx + (dx < 0 ? 1 : -1));
     else if (sp && Math.abs(dy) > 50) { const p = part + (dy < 0 ? 1 : -1); if (p >= 0 && p < sp.length) show(idx, false, p); }
   });
@@ -131,7 +133,7 @@
     if (!dlg.open) return;
     if (e.key === 'ArrowRight') show(idx + 1);
     if (e.key === 'ArrowLeft') show(idx - 1);
-    const sp = screens()[idx].parts;
+    const sp = partsOf(screens()[idx]);
     if (sp && e.key === 'ArrowDown' && part < sp.length - 1) { e.preventDefault(); show(idx, false, part + 1); }
     if (sp && e.key === 'ArrowUp' && part > 0) { e.preventDefault(); show(idx, false, part - 1); }
   });
