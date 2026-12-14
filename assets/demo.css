@@ -17,7 +17,7 @@ dialog.demo[open]{display:flex;flex-direction:column}
 .d-close svg{width:16px;height:16px}
 .d-main{flex:1;min-height:0;display:grid;place-items:center;align-content:center;gap:14px;padding:0 24px}
 .d-stage{position:relative;aspect-ratio:var(--ar);width:min(100%,calc((100dvh - 170px) * var(--arn)));border-radius:14px;transition:border-radius .2s;overflow:hidden;box-shadow:0 0 0 1px rgb(255 255 255 / .1),0 40px 100px -20px rgb(0 0 0 / .7);background:#111}
-.d-stage.phone{border-radius:28px;box-shadow:0 0 0 1px rgb(255 255 255 / .14),0 0 0 8px #18181b,0 0 0 9px rgb(255 255 255 / .12),0 40px 100px -20px rgb(0 0 0 / .7)}
+.d-stage.phone{border-radius:0;box-shadow:0 0 0 1px rgb(255 255 255 / .14),0 0 0 8px #18181b,0 0 0 9px rgb(255 255 255 / .12),0 40px 100px -20px rgb(0 0 0 / .7)}
 .d-stage img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .18s ease,transform .25s ease}
 .d-stage img.swap{opacity:0}
 .d-stage img.swap.down{transform:translateY(-24px)}

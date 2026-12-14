@@ -64,7 +64,7 @@
 .shot .hint{position:absolute;right:16px;bottom:14px;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:rgb(255 255 255 / .1);color:#e5e7eb;font:500 12px/1 var(--font);backdrop-filter:blur(6px);opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s}
 .shot:hover .hint,.shot:focus-visible .hint{opacity:1;transform:none}
 .phones{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:32px 40px 0}
-.phones img{border-radius:22px 22px 0 0;box-shadow:0 0 0 1px rgb(255 255 255 / .1),0 0 0 6px #18181b,0 24px 60px -20px rgb(0 0 0 / .6)}
+.phones img{border-radius:0;box-shadow:0 0 0 1px rgb(255 255 255 / .1),0 0 0 6px #18181b,0 24px 60px -20px rgb(0 0 0 / .6)}
 .phones img:nth-child(2){margin-top:48px}
 .shot.phones-wrap{padding-bottom:0}
 
@@ -90,15 +90,17 @@
   .shot img.crop{aspect-ratio:4/3;object-fit:cover;object-position:var(--focus,30% 30%)}
   .shot .hint{opacity:1;transform:none}
   .phones{gap:12px;padding:20px 20px 0}
-  .phones img{border-radius:16px 16px 0 0;box-shadow:0 0 0 1px rgb(255 255 255 / .1),0 0 0 4px #18181b}
+  .phones img{border-radius:0;box-shadow:0 0 0 1px rgb(255 255 255 / .1),0 0 0 4px #18181b}
   .phones img:nth-child(2){margin-top:32px}
   .plans{grid-template-columns:1fr}
 }
 
 /* Móvil superpuesto a una captura de escritorio (apps con versión web y móvil).
-   Va a la izquierda, sobre la barra lateral, para no tapar el contenido. */
-.stagebox img.phone,.shot img.phone{position:absolute;left:4%;bottom:0;width:15%;height:auto;border-radius:22px 22px 0 0;box-shadow:0 0 0 1px rgb(255 255 255 / .12),0 0 0 6px #18181b,0 24px 60px -20px rgb(0 0 0 / .7)}
+   Va a la izquierda, sobre la barra lateral, para no tapar el contenido.
+   Esquinas rectas (estilo Galaxy S26 Ultra): la captura se ve entera, sin recortes. */
+.stagebox img.phone,.shot img.phone{position:absolute;left:4%;bottom:0;width:15%;height:auto;border-radius:0;box-shadow:0 0 0 1px rgb(255 255 255 / .12),0 0 0 6px #18181b,0 24px 60px -20px rgb(0 0 0 / .7)}
 .shot img.phone{left:5%;width:19%}
 @media (max-width:860px){
-  .stagebox img.phone,.shot img.phone{width:21%;border-radius:14px 14px 0 0;box-shadow:0 0 0 1px rgb(255 255 255 / .12),0 0 0 4px #18181b}
+  .stagebox img.phone,.shot img.phone{width:21%;border-radius:0;box-shadow:0 0 0 1px rgb(255 255 255 / .12),0 0 0 4px #18181b}
+  .stagebox img.phone{width:auto;height:86%}
 }
