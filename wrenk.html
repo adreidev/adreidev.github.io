@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wrenk — Control de flotas y mantenimiento · AndreiDev</title>
-<meta name="description" content="Repostajes, mantenimiento preventivo, seguros, documentación y coste real por kilómetro de cada vehículo de la flota, en una sola aplicación.">
+<meta name="description" content="Wrenk calcula el consumo real y el coste por kilómetro de cada vehículo de la flota a partir de sus repostajes, talleres y seguros, y pone en el calendario lo que vence.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
-<meta property="og:title" content="Wrenk — Lo que cuesta de verdad cada vehículo">
+<meta property="og:title" content="Wrenk — Consumo y coste por km de cada vehículo">
 <meta property="og:description" content="Consumo, coste por km, preventivos, ITV y seguros de toda la flota en un solo sitio.">
 <meta property="og:image" content="https://adreidev.github.io/img/shot-wrenk.webp">
 <meta property="og:url" content="https://adreidev.github.io/wrenk.html">
@@ -38,8 +38,8 @@
   <section class="hero">
     <p class="eyebrow reveal">Caso · Flotas y mantenimiento</p>
     <div class="id reveal"><img src="img/lg-wrenk.svg" alt="" width="44" height="44"><b>Wrenk</b></div>
-    <h1 class="reveal">Lo que cuesta de verdad cada vehículo, <em>sin hojas de cálculo.</em></h1>
-    <p class="lead reveal">Wrenk reúne en una sola aplicación los repostajes, el mantenimiento, los seguros y la documentación de toda la flota. Calcula el consumo y el coste por kilómetro de cada vehículo, pone en el calendario lo que toca antes de que venza y compara el precio del combustible en tu zona.</p>
+    <h1 class="reveal">Consumo real y coste por kilómetro <em>de cada vehículo de la flota.</em></h1>
+    <p class="lead reveal">Wrenk calcula el consumo de lleno a lleno y el coste por km a partir de los repostajes, facturas de taller, seguros y peajes registrados. Planifica los preventivos por kilómetros o por tiempo, con fecha estimada según el uso real, y compara cada repostaje con los precios oficiales del Ministerio.</p>
     <div class="actions reveal">
       <button class="btn btn-dark" type="button" data-demo="wrenk">Explorar la demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
       <a class="btn btn-line" href="#recorrido">Cómo funciona</a>
@@ -56,8 +56,8 @@
 
   <section class="section" id="recorrido">
     <p class="sec-label reveal">La vida de un vehículo</p>
-    <h2 class="sec-title reveal">Del ticket de la gasolinera al coste real por kilómetro.</h2>
-    <p class="sec-sub reveal">Cada registro alimenta los cálculos: nada se suma a mano y cada vehículo tiene su historial completo.</p>
+    <h2 class="sec-title reveal">Qué hace Wrenk con cada registro.</h2>
+    <p class="sec-sub reveal">Cada repostaje, factura o peaje queda asociado a un vehículo y a un kilometraje. Con eso se calculan el consumo, el coste por km y las próximas fechas de mantenimiento.</p>
     <ol class="flow">
       <li class="reveal"><a href="#registro"><span class="n">01</span><h3>Se registra</h3><p>Repostaje, taller, seguro o peaje, con su kilometraje y su ticket.</p><span class="who">Registro</span></a></li>
       <li class="reveal"><a href="#estadisticas"><span class="n">02</span><h3>Se calcula</h3><p>Consumo de lleno a lleno, precio frente a la media y coste por km.</p><span class="who">Automático</span></a></li>
@@ -68,13 +68,13 @@
 
   <section class="section" id="modulos" aria-label="Módulos">
     <p class="sec-label reveal">Módulo a módulo</p>
-    <h2 class="sec-title reveal">Cada gasto y cada plazo, en su sitio.</h2>
+    <h2 class="sec-title reveal">Siete módulos sobre el historial de cada vehículo.</h2>
 
     <article class="mod" id="panel">
       <div class="copy reveal">
         <p class="tag"><i>01</i> Panel</p>
         <div class="problem"><small>El problema</small><p>El gasto de la flota está repartido entre facturas, tickets y extractos. Hasta final de año nadie sabe cuánto ha costado ni qué vehículo se lleva más.</p></div>
-        <h2>El coste de toda la flota, comparado vehículo a vehículo.</h2>
+        <h2>Gasto, km, €/km y consumo de cada vehículo, en una misma tabla.</h2>
         <ul>
           <li>{check}Gasto del año frente al anterior, kilómetros recorridos y coste por km</li>
           <li>{check}Comparativa por vehículo: gasto, combustible, resto, €/km y consumo</li>
@@ -92,7 +92,7 @@
       <div class="copy reveal">
         <p class="tag"><i>02</i> Vehículos y documentación</p>
         <div class="problem"><small>El problema</small><p>Pólizas, permisos de circulación y fichas técnicas repartidos entre carpetas, cajones y correos. Cuando hacen falta, nadie los encuentra.</p></div>
-        <h2>Cada vehículo con su ficha, sus plazos y sus papeles.</h2>
+        <h2>Ficha por vehículo: odómetro, seguro, plazos y documentos.</h2>
         <ul>
           <li>{check}Odómetro, gasto total y preventivos activos de un vistazo</li>
           <li>{check}Aseguradora, número de póliza y vencimiento del seguro en la ficha</li>
@@ -109,8 +109,8 @@
     <article class="mod" id="registro">
       <div class="copy reveal">
         <p class="tag"><i>03</i> Registro de gastos</p>
-        <div class="problem"><small>El problema</small><p>Los tickets se acumulan y se pasan a mano, si se pasan. Sin el kilometraje de cada repostaje no hay forma de saber el consumo real.</p></div>
-        <h2>Cada gasto con su fecha, su kilometraje y su ticket.</h2>
+        <div class="problem"><small>El problema</small><p>Los tickets se pasan a mano, si se pasan. Sin el kilometraje de cada repostaje no se puede calcular el consumo real.</p></div>
+        <h2>Cada repostaje calcula el consumo del tramo y la diferencia con la media.</h2>
         <ul>
           <li>{check}Repostajes, taller, seguros, peajes, aparcamiento y limpieza en un solo historial</li>
           <li>{check}En cada repostaje: litros, €/L, consumo del tramo y diferencia con la media</li>
@@ -127,8 +127,8 @@
     <article class="mod" id="preventivos">
       <div class="copy reveal">
         <p class="tag"><i>04</i> Mantenimiento preventivo</p>
-        <div class="problem"><small>El problema</small><p>El aceite, los filtros o la distribución se cambian cuando alguien se acuerda. O cuando ya hay una avería.</p></div>
-        <h2>Cada mantenimiento con su intervalo y su próxima fecha.</h2>
+        <div class="problem"><small>El problema</small><p>El aceite, los filtros o la distribución se cambian cuando alguien se acuerda o cuando ya hay una avería.</p></div>
+        <h2>Intervalos por km o por tiempo, con la próxima fecha estimada según el uso.</h2>
         <ul>
           <li>{check}Intervalos por kilómetros, por tiempo o lo que llegue antes</li>
           <li>{check}Próxima fecha estimada con el ritmo de uso real del vehículo</li>
@@ -146,7 +146,7 @@
       <div class="copy reveal">
         <p class="tag"><i>05</i> Calendario</p>
         <div class="problem"><small>El problema</small><p>La ITV o el seguro de un vehículo vencen y nadie lo tenía apuntado.</p></div>
-        <h2>ITV, seguros y preventivos de toda la flota en un calendario.</h2>
+        <h2>ITV, seguros y preventivos de todos los vehículos, por mes.</h2>
         <ul>
           <li>{check}Vencimientos y mantenimientos de todos los vehículos en una vista mensual</li>
           <li>{check}Los registros hechos y lo que está por venir, en el mismo sitio</li>
@@ -163,8 +163,8 @@
     <article class="mod" id="estadisticas">
       <div class="copy reveal">
         <p class="tag"><i>06</i> Estadísticas por vehículo</p>
-        <div class="problem"><small>El problema</small><p>Sin datos no hay forma de saber si un vehículo consume de más o si ya no compensa mantenerlo.</p></div>
-        <h2>Consumo real y coste por km, tramo a tramo y año a año.</h2>
+        <div class="problem"><small>El problema</small><p>Sin histórico no se puede saber si un vehículo consume de más o si ya no compensa mantenerlo.</p></div>
+        <h2>Consumo por tramo, €/km y evolución anual de cada vehículo.</h2>
         <ul>
           <li>{check}Consumo de cada tramo de lleno a lleno: cualquier pico se ve al momento</li>
           <li>{check}Coste por km, ritmo de uso anual y lo ahorrado frente al precio medio</li>
@@ -181,8 +181,8 @@
     <article class="mod" id="combustible">
       <div class="copy reveal">
         <p class="tag"><i>07</i> Precios de combustible</p>
-        <div class="problem"><small>El problema</small><p>Se reposta donde pilla, sin saber cuánto se paga de más frente a la gasolinera de al lado.</p></div>
-        <h2>Dónde y qué día sale más barato repostar.</h2>
+        <div class="problem"><small>El problema</small><p>Se reposta sin comparar precios entre gasolineras cercanas ni saber cuánto se paga de más.</p></div>
+        <h2>Precios del Ministerio por municipio y día de la semana más barato en la zona.</h2>
         <ul>
           <li>{check}Precios oficiales del Ministerio, actualizados dos veces al día</li>
           <li>{check}Gasolineras del municipio ordenadas por precio, con favoritas y búsqueda cercana</li>
@@ -199,8 +199,8 @@
 
   <section class="cta has-form reveal" id="contacto">
     <div>
-    <h2>¿Sabes cuánto te cuesta de verdad cada vehículo?</h2>
-    <p>Cuéntame cuántos vehículos gestionáis y cómo lo lleváis ahora, y te enseño cómo encajaría Wrenk en vuestro caso.</p>
+    <h2>Probarlo con los datos de tu flota.</h2>
+    <p>Indica cuántos vehículos gestionáis y cómo registráis hoy los gastos. Respondo con una propuesta concreta.</p>
     <div class="actions">
       <button class="btn" type="button" data-demo="wrenk">Explorar la demo completa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
       <a class="btn btn-ghost" href="index.html#work">Ver otras aplicaciones</a>
