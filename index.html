@@ -1,410 +1,278 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-    />
-    <title>AndreiDev — Software a medida</title>
-    <meta
-      name="description"
-      content="Aplicaciones diseñadas alrededor de cada necesidad: gestión de servicios técnicos, finanzas y flotas. Por AndreiDev."
-    />
-    <meta name="color-scheme" content="light dark" />
-    <meta
-      name="theme-color"
-      content="#fafaf9"
-      media="(prefers-color-scheme: light)"
-    />
-    <meta
-      name="theme-color"
-      content="#0b0b0c"
-      media="(prefers-color-scheme: dark)"
-    />
-    <meta property="og:title" content="AndreiDev — Software a medida" />
-    <meta
-      property="og:description"
-      content="Aplicaciones diseñadas alrededor de cada necesidad."
-    />
-    <meta property="og:url" content="https://adreidev.github.io/" />
-    <link rel="icon" type="image/png" href="img/favicon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&family=Instrument+Sans:wght@400;500;600&display=swap"
-    />
-    <link rel="stylesheet" href="assets/base.css?v=4" />
-    <link rel="stylesheet" href="assets/demo.css?v=8" />
-    <style>
-      /* Hero */
-      .hero {
-        padding: 88px 0 72px;
-      }
-      .steps {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1px;
-        margin-top: 56px;
-        background: var(--border);
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        overflow: hidden;
-      }
-      .step {
-        background: var(--surface);
-        padding: 22px 24px;
-      }
-      .step span {
-        font: 500 12px/1 var(--mono);
-        color: var(--faint);
-      }
-      .step h3 {
-        font-size: 15px;
-        font-weight: 600;
-        letter-spacing: -0.01em;
-        margin-top: 14px;
-      }
-      .step p {
-        font-size: 14px;
-        color: var(--muted);
-        margin-top: 4px;
-        line-height: 1.55;
-      }
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AndreiDev: aplicaciones a medida y automatización</title>
+<meta name="description" content="Desarrollo de aplicaciones a medida y automatización de procesos para empresas y autónomos. Por AndreiDev.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://adreidev.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Cada necesidad merece su propia herramienta">
+<meta property="og:description" content="Aplicaciones a medida y automatización de procesos para empresas y autónomos.">
+<meta property="og:url" content="https://adreidev.github.io/">
+<meta property="og:image" content="https://adreidev.github.io/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/base.css?v=4">
+<link rel="stylesheet" href="assets/demo.css?v=8">
+<style>
+/* Colores, tipografía y botones salen de assets/base.css. El color queda para las capturas de las apps */
+h2{font-weight:600;letter-spacing:-.04em;line-height:1.06;text-wrap:balance}
+p{text-wrap:pretty}
+section[id],article[id]{scroll-margin-top:84px}
+.top nav{gap:24px;font-size:14px;font-weight:500}
+.top nav a:not(.btn,.gh){color:var(--muted);transition:color .15s}
+.top nav a:not(.btn,.gh):hover{color:var(--fg)}
+.top .btn{padding:9px 14px;font-size:13.5px;white-space:nowrap}
+.btn{padding:12px 18px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
 
-      /* Section */
-      .sec-head {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 16px;
-        padding-bottom: 20px;
-        border-bottom: 1px solid var(--border);
-        margin-bottom: 28px;
-      }
-      .sec-head h2 {
-        font-size: 14px;
-        font-weight: 500;
-        letter-spacing: 0;
-        color: var(--muted);
-      }
-      .sec-head span {
-        font: 500 13px var(--mono);
-        color: var(--faint);
-      }
+/* Portada */
+.hero{padding:112px 0 96px}
+.hero h1{margin:0;max-width:15ch;font-size:clamp(40px,6.4vw,80px);line-height:1.02}
+.hero h1 em{color:var(--muted)}
+.hero .open{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 64px;align-items:end;margin-top:36px}
+.hero .lead{margin:0;max-width:44ch;font-size:clamp(17px,1.6vw,19px);line-height:1.55}
+.hero .actions{margin:0}
+.does{display:grid;grid-template-columns:1fr 1fr;gap:0 64px;margin-top:88px}
+.does>div{border-top:1px solid var(--border-strong);padding-top:26px}
+.does h2{font-size:clamp(21px,2vw,24px);letter-spacing:-.03em}
+.does p{font-size:16px;line-height:1.6;color:var(--muted);margin-top:10px;max-width:50ch}
 
-      /* App cards */
-      .apps {
-        display: flex;
-        flex-direction: column;
-        gap: 24px;
-        list-style: none;
-      }
-      .app {
-        display: grid;
-        grid-template-columns: minmax(300px, 5fr) 7fr;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--r);
-        overflow: hidden;
-        transition:
-          border-color 0.2s,
-          box-shadow 0.2s;
-      }
-      .app:hover {
-        border-color: var(--border-strong);
-        box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.18);
-      }
-      .app:nth-child(even) .info {
-        order: 2;
-      }
-      .info {
-        display: flex;
-        flex-direction: column;
-        padding: 36px;
-      }
-      .logo {
-        width: 48px;
-        height: 48px;
-        border-radius: 12px;
-        box-shadow:
-          0 0 0 1px var(--border),
-          0 6px 14px -6px rgb(0 0 0 / 0.25);
-      }
-      .kicker {
-        font: 500 11.5px/1 var(--mono);
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--faint);
-        margin-top: 28px;
-      }
-      .info h3 {
-        font-size: 26px;
-        font-weight: 600;
-        letter-spacing: -0.03em;
-        line-height: 1.15;
-        margin-top: 8px;
-      }
-      .info p {
-        color: var(--muted);
-        margin-top: 10px;
-        max-width: 42ch;
-      }
-      .info .chips {
-        margin-top: auto;
-        padding-top: 28px;
-      }
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--r)}
 
-      .preview {
-        position: relative;
-        min-height: 380px;
-        overflow: hidden;
-        isolation: isolate;
-      }
-      .preview::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        opacity: 0.5;
-        background-image: radial-gradient(
-          rgb(255 255 255 / 0.22) 1px,
-          transparent 1px
-        );
-        background-size: 18px 18px;
-        -webkit-mask-image: radial-gradient(
-          120% 90% at 0% 0%,
-          #000 30%,
-          transparent 75%
-        );
-        mask-image: radial-gradient(
-          120% 90% at 0% 0%,
-          #000 30%,
-          transparent 75%
-        );
-      }
-      .p-projekt {
-        background:
-          radial-gradient(90% 120% at 100% 0%, #1f5560 0%, transparent 60%),
-          linear-gradient(150deg, #13222a, #0c171c);
-      }
-      .p-finstack {
-        background:
-          radial-gradient(90% 120% at 100% 0%, #60a5fa 0%, transparent 60%),
-          linear-gradient(150deg, #2563eb, #1e3a9a);
-      }
-      .p-wrenk {
-        background:
-          radial-gradient(90% 120% at 100% 0%, #ffb37a 0%, transparent 55%),
-          linear-gradient(150deg, #f26c22, #8a3307);
-      }
-      :root {
-        --s: 0.52;
-      }
-      .screen {
-        position: absolute;
-        top: 44px;
-        left: 44px;
-        width: 1280px;
-        max-width: none;
-        height: auto;
-        display: block;
-        transform: scale(var(--s));
-        transform-origin: 0 0;
-        border-radius: 18px;
-        overflow: hidden;
-        box-shadow:
-          0 0 0 1px rgb(0 0 0 / 0.12),
-          0 40px 80px -20px rgb(0 0 0 / 0.45);
-        transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
-      }
-      .app:hover .screen {
-        transform: scale(var(--s)) translate(-10px, -10px);
-      }
+/* Aplicaciones: el color, solo detrás de las capturas */
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.app{overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.app.big{grid-column:1/-1}
+.info{padding:44px 44px 40px}
+.name{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:500;color:var(--muted)}
+.name b{color:var(--fg);font-weight:600}
+.name img{width:44px;height:44px;border-radius:11px;box-shadow:0 0 0 1px var(--border),0 6px 14px -6px rgb(0 0 0 / .25)}
+.app h2{font-size:clamp(28px,3.1vw,36px);margin-top:26px;max-width:16ch}
+.app .info>p,.head p{font-size:16px;color:var(--muted);margin-top:14px;max-width:50ch}
+.app ul{list-style:none}
+.app:not(.big) li{color:var(--muted);padding:11px 0;border-top:1px solid var(--border);font-size:14.5px}
+.app:not(.big) ul{margin-top:22px}
+.app:not(.big) li.next{color:var(--fg);font-weight:500}
+.app:not(.big) .actions{margin-top:20px}
+.big .info{padding:56px 56px 48px}
+.big h2{font-size:clamp(34px,4.8vw,56px);max-width:13ch}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end}
+.head p{margin-top:0}.head .actions{margin-top:22px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:48px;padding-top:30px;border-top:1px solid var(--border)}
+.facts h3{font-size:15.5px;font-weight:600;letter-spacing:-.01em}
+.facts p{margin-top:4px;color:var(--muted);font-size:14.5px}
+.shots{position:relative;overflow:hidden;margin-top:auto}
+.shots button{display:block;border:0;padding:0;background:none;overflow:hidden;cursor:pointer;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.shots button:hover{transform:translateY(-6px)}
+.shots button:focus-visible{outline-color:#fff}
+.shots img{display:block;max-width:none;height:auto}
+.p-projekt{height:clamp(260px,40vw,470px);background:radial-gradient(90% 120% at 100% 0%,#1f5560 0%,transparent 60%),linear-gradient(150deg,#13222a,#0c171c)}
+.p-finstack{height:400px;background:radial-gradient(90% 120% at 100% 0%,#60a5fa 0%,transparent 60%),linear-gradient(150deg,#2563eb,#1e3a9a)}
+.p-wrenk{height:400px;background:radial-gradient(90% 120% at 100% 0%,#ffb37a 0%,transparent 55%),linear-gradient(150deg,#f26c22,#8a3307)}
+.desk{position:absolute;top:48px;left:56px;width:74%;height:100%;border-radius:14px;background:#fff!important;box-shadow:0 40px 80px -20px rgb(0 0 0 / .45)}
+.desk img{width:119%;margin-left:-18.8%}
+.phone{position:absolute;top:84px;right:56px;width:23%;border-radius:26px;box-shadow:0 0 0 7px #0a0a0a,0 40px 80px -10px rgb(0 0 0 / .6)}
+.phone img{width:100%}
+.p-finstack .phone{top:44px;right:auto;left:50%;width:270px;margin-left:-135px}
+.p-wrenk .desk{top:44px;left:40px;width:800px;background:#e9e7e2!important}
+.p-wrenk .desk img{width:106%;margin-left:-6%}
 
-      .card-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-top: 22px;
-      }
-      @media (max-width: 860px) {
-        :root {
-          --s: 0.48;
-        }
-        .hero {
-          padding: 56px 0 48px;
-        }
-        .steps {
-          grid-template-columns: 1fr;
-          margin-top: 40px;
-        }
-        .step {
-          display: grid;
-          grid-template-columns: 28px 1fr;
-          column-gap: 8px;
-          padding: 18px 20px;
-        }
-        .step span {
-          grid-row: span 2;
-          padding-top: 3px;
-        }
-        .step h3 {
-          margin-top: 0;
-        }
-        .app {
-          grid-template-columns: 1fr;
-        }
-        .app .info,
-        .app:nth-child(even) .info {
-          order: 2;
-          padding: 26px 24px 28px;
-        }
-        .preview {
-          min-height: 0;
-          height: 320px;
-        }
-        .screen {
-          top: 32px;
-          left: 24px;
-          border-radius: 22px;
-        }
-        .kicker {
-          margin-top: 22px;
-        }
-        .info .chips {
-          padding-top: 22px;
-        }
-      }
-      @media (max-width: 400px) {
-        :root {
-          --s: 0.44;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <header class="top">
-      <div class="wrap">
-        <a class="brand" href="#" aria-label="AndreiDev, inicio"
-          ><span class="mark" aria-hidden="true"></span
-          ><span>andrei<b>dev</b></span></a
-        >
-        <a class="gh" href="https://github.com/adreidev" rel="me"
-          ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path
-              d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"
-            /></svg
-          ><span class="label">adreidev</span></a
-        >
+/* A medida */
+.own{padding-top:112px}
+.own .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 64px;align-items:end}
+.own h2{font-size:clamp(32px,4.4vw,52px)}
+.own .intro p{font-size:16.5px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:40px;background:var(--border);border:1px solid var(--border);border-radius:16px;overflow:hidden;list-style:none;counter-reset:s}
+.steps li{background:var(--surface);padding:22px 24px 26px;counter-increment:s}
+.steps li::before{content:counter(s);font:500 13px/1 var(--mono);color:var(--muted)}
+.steps h3{font-size:15.5px;font-weight:600;letter-spacing:-.01em;margin-top:12px}
+.steps p{font-size:14.5px;color:var(--muted);margin-top:4px}
+
+/* Contacto */
+.cta h2{font-size:clamp(38px,5vw,60px);line-height:1.02;letter-spacing:-.045em}
+.cta .txt{font-size:16.5px;opacity:.72}
+.cta :focus-visible{outline-color:var(--bg)}
+.contact textarea{min-height:130px}
+.contact input::placeholder,.contact textarea::placeholder{color:color-mix(in srgb,var(--bg) 58%,transparent)}
+@media (prefers-color-scheme:dark){.contact .status.err{color:#a3172b}}
+
+@media (max-width:860px){
+  .top nav{gap:10px}
+  .top nav a:not(.btn,.gh){display:none}
+  .gh{padding:8px}
+  .hero{padding:56px 0 72px}
+  .hero .open{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:24px}
+  .does{grid-template-columns:minmax(0,1fr);gap:40px;margin-top:64px}
+  .does>div{padding-top:22px}
+  .apps,.head,.own .intro,.facts,.steps{grid-template-columns:minmax(0,1fr)}
+  .info,.big .info{padding:30px 22px 32px}
+  .facts{gap:20px;margin-top:32px;padding-top:26px}
+  .p-projekt{height:330px}
+  .p-projekt .desk{top:32px;left:22px;width:640px}
+  .p-projekt .phone{top:64px;right:22px;width:128px;border-radius:17px;box-shadow:0 0 0 4px #0a0a0a,0 30px 50px -10px rgb(0 0 0 / .6)}
+  .p-finstack,.p-wrenk{height:360px}
+  .p-wrenk .desk{left:22px}
+  .own{padding-top:72px}
+}
+@media (max-width:360px){.top .gh{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="AndreiDev, inicio"><span class="mark" aria-hidden="true"></span><span>andrei<b>dev</b></span></a>
+    <nav aria-label="Principal">
+      <a href="#projekt">Projekt</a>
+      <a href="#finstack">FinStack</a>
+      <a href="#wrenk">Wrenk</a>
+      <a href="#a-medida">A medida</a>
+      <a class="gh" href="https://github.com/adreidev" rel="me" aria-label="GitHub de adreidev" ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"> <path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" /></svg ></a >
+      <a class="btn btn-dark" href="#contacto">Contactar</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <h1>Cada necesidad merece su <em>propia herramienta.</em></h1>
+    <div class="open">
+      <p class="lead">Desarrollo de aplicaciones a medida y automatización de procesos para empresas y autónomos.</p>
+      <div class="actions">
+        <a class="btn btn-dark" href="#contacto">Contactar</a>
+        <a class="btn btn-line" href="#aplicaciones">Ver las aplicaciones</a>
       </div>
-    </header>
-
-    <main class="wrap">
-      <section class="hero">
-        <p class="eyebrow reveal">Software a medida</p>
-        <h1 class="reveal">
-          Cada necesidad merece su <em>propia herramienta.</em>
-        </h1>
-        <p class="lead reveal">
-          Diseño y desarrollo personalizado para cada autonomo o empresa. Se
-          analiza el problema, se busca una solución y se convierte en un
-          producto claro, fiable y listo para el día a día, sea cual sea el
-          sector.
-        </p>
-        <div class="steps reveal">
-          <div class="step">
-            <span>01</span>
-            <h3>Entender el problema</h3>
-            <p>
-              Antes del código: procesos, personas y lo que de verdad hace
-              falta.
-            </p>
-          </div>
-          <div class="step">
-            <span>02</span>
-            <h3>Diseñar la solución</h3>
-            <p>Interfaces que se entienden a la primera, sin manuales.</p>
-          </div>
-          <div class="step">
-            <span>03</span>
-            <h3>Hacerla crecer</h3>
-            <p>La herramienta evoluciona al ritmo de quien la usa.</p>
-          </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="work">
-        <div class="sec-head">
-          <h2 id="work">Trabajo seleccionado</h2>
-          <span id="count"></span>
-        </div>
-        <ul class="apps" id="apps"></ul>
-      </section>
-
-      <section class="cta has-form reveal" id="contacto">
-        <div>
-          <h2>
-            ¿Algo en tu día a día se resuelve con papel, hojas de cálculo o
-            mensajes?
-          </h2>
-          <p>
-            Ahí suele haber una aplicación esperando. Cuéntame el problema y lo
-            estudiamos.
-          </p>
-        </div>
-        <form class="contact" data-subject="Contacto desde andreidev" novalidate>
-          <label><span>Nombre</span><input name="name" autocomplete="name" required placeholder="Tu nombre"></label>
-          <label><span>Empresa <i>(opcional)</i></span><input name="empresa" autocomplete="organization" placeholder="Nombre de la empresa"></label>
-          <label class="full"><span>Email o teléfono</span><input name="contacto" autocomplete="email" required placeholder="Para poder responderte"></label>
-          <label class="full"><span>¿Qué te gustaría resolver?</span><textarea name="message" required placeholder="Cómo lo hacéis ahora y qué os hace perder tiempo"></textarea></label>
-          <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <label class="consent full"><input type="checkbox" name="consent" required><span>Acepto que se usen estos datos solo para responder a mi consulta.</span></label>
-          <details class="full"><summary>Información sobre privacidad</summary><p>Responsable: Andrei (AndreiDev), particular. Finalidad: responder a tu mensaje; no se usan para nada más ni se ceden a terceros. El envío se gestiona a través de Web3Forms, que reenvía el mensaje por email. Los datos se conservan mientras dure la conversación. Puedes pedir acceso, rectificación o supresión respondiendo al mismo correo.</p></details>
-          <button class="btn" type="submit">Enviar mensaje <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
-          <p class="status" role="status" aria-live="polite"></p>
-          <div class="done"><strong>Mensaje enviado.</strong><p>Gracias. Te respondo lo antes posible.</p></div>
-        </form>
-      </section>
-    </main>
-
-    <footer>
-      <div class="wrap">
-        <span>© <span data-year></span> AndreiDev</span
-        ><a href="https://github.com/adreidev">github.com/adreidev</a>
+    </div>
+    <div class="does">
+      <div>
+        <h2>Aplicaciones a medida</h2>
+        <p>Detectar el problema y encontrar la solución. Cada aplicación se diseña a partir de la forma de trabajar de quien la va a usar.</p>
       </div>
-    </footer>
+      <div>
+        <h2>Automatización de procesos</h2>
+        <p>Tareas que se ejecutan sin intervención humana, datos que se comunican entre máquinas y programas, y documentos que la IA lee y registra.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <script src="assets/apps.js?v=8"></script>
-    <script>
-      const ARROW =
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
-      document.getElementById("apps").innerHTML = APPS.map(
-        (a) => `
-  <li class="app reveal">
+<section class="wrap" id="aplicaciones" aria-label="Aplicaciones">
+  <div class="apps">
+  <article class="panel app big" id="projekt">
     <div class="info">
-      <img class="logo" src="${a.logo}" alt="" width="48" height="48">
-      <p class="kicker">${a.kicker}</p>
-      <h3>${a.name}</h3>
-      <p>${a.desc}</p>
-      <ul class="chips">${a.tags.map((t) => `<li>${t}</li>`).join("")}</ul>
-      <div class="card-actions">
-        ${a.demo ? `<button class="btn btn-dark" type="button" data-demo="${a.id}">Explorar demo ${ARROW}</button>` : ""}
-        ${a.page ? `<a class="btn btn-line" href="${a.page}">Cómo funciona</a>` : ""}
+    <div class="head">
+      <div>
+        <div class="name"><img src="img/lg-projekt.png" alt="" width="40" height="40"><span><b>Projekt</b>, para empresas de servicios técnicos</span></div>
+        <h2>¿Esa obra da dinero o lo pierde?</h2>
+      </div>
+      <div>
+        <p>La IA lee los albaranes y registra el material. Las horas llegan con el fichaje del técnico. Projekt compara ambos con el presupuesto y señala los proyectos que se desvían.</p>
+        <div class="actions">
+          <button class="btn btn-dark" type="button" data-demo="projekt">Abrir la demo de Projekt</button>
+          <a class="btn btn-line" href="projekt.html">Ver los ocho módulos</a>
+        </div>
       </div>
     </div>
-    <div class="preview p-${a.id}" role="img" aria-label="Captura de ${a.name} con datos de demostración"${a.demo ? ` data-demo="${a.id}"` : ""}>
-      <img class="screen" src="img/shot-${a.id}.webp" alt="" width="1280" height="637" decoding="async" loading="lazy">
+    <ul class="facts">
+      <li><h3>Planificación</h3><p>Técnicos, vehículos y ausencias en el mismo planning semanal.</p></li>
+      <li><h3>Partes y fichaje</h3><p>El técnico ficha contra la orden desde el móvil y añade fotos y material. El registro de jornada se calcula a partir de esos fichajes.</p></li>
+      <li><h3>Facturación</h3><p>La factura parte del presupuesto, con el margen y lo pendiente de cobro de cada proyecto.</p></li>
+    </ul>
     </div>
-  </li>`,
-      ).join("");
-      document.getElementById("count").textContent = String(
-        APPS.length,
-      ).padStart(2, "0");
-    </script>
-    <script src="assets/demo.js?v=8"></script>
-    <script src="assets/contact.js"></script>
-    <script src="assets/stats.js"></script>
-  </body>
+    <div class="shots p-projekt">
+      <button class="desk" type="button" data-demo="projekt" data-screen="panel" aria-label="Abrir el panel de Projekt en la demo"><img src="img/demo/projekt/panel.webp" alt="Panel de Projekt: 18 proyectos activos, 3 por encima del presupuesto y 56.038,89 € pendientes de cobro" width="2560" height="1274" loading="lazy" decoding="async"></button>
+      <button class="phone" type="button" data-demo="projekt" data-role="tecnico" data-screen="mijornada" aria-label="Abrir la app del técnico en la demo"><img src="img/demo/projekt/m/mijornada.webp" alt="Jornada del técnico en el móvil, con el fichaje en curso" width="510" height="1108" loading="lazy" decoding="async"></button>
+    </div>
+  </article>
+  <article class="panel app" id="finstack">
+    <div class="info">
+    <div class="name"><img src="img/lg-finstack.svg" alt="" width="40" height="40"><span><b>FinStack</b>, para tu dinero</span></div>
+    <h2>¿Cuánto de tu saldo ya está gastado?</h2>
+    <p>FinStack descuenta del saldo el alquiler, las cuotas y las suscripciones de los próximos 30 días.</p>
+    <ul>
+      <li>La IA lee el ticket y registra comercio, fecha, importe y categoría.</li>
+      <li>Importación de extractos de CaixaBank y Santander.</li>
+      <li>Detección de subidas de precio en cargos periódicos.</li>
+    </ul>
+    <div class="actions"><button class="btn btn-dark" type="button" data-demo="finstack">Abrir la demo de FinStack</button><a class="btn btn-line" href="finstack.html">Ver cómo funciona</a></div>
+    </div>
+    <div class="shots p-finstack"><button class="phone" type="button" data-demo="finstack" data-screen="dashboard" aria-label="Abrir el panel de FinStack en la demo"><img src="img/demo/finstack/m/dashboard.webp" alt="FinStack en el móvil: saldo disponible y pagos previstos a 30 días" width="510" height="1108" loading="lazy" decoding="async"></button></div>
+  </article>
+  <article class="panel app" id="wrenk">
+    <div class="info">
+    <div class="name"><img src="img/lg-wrenk.svg" alt="" width="40" height="40"><span><b>Wrenk</b>, para tu flota</span></div>
+    <h2>¿Qué furgoneta te sale más cara?</h2>
+    <p>Wrenk reúne combustible, taller, seguro y peajes de cada vehículo y calcula su coste por kilómetro.</p>
+    <ul>
+      <li>ITV, seguros y mantenimientos con fecha, antes de que venzan.</li>
+      <li>Cada repostaje, comparado con los precios oficiales de la zona.</li>
+      <li class="next">Próximamente: lectura con IA de tickets de repostaje y facturas de taller.</li>
+    </ul>
+    <div class="actions"><button class="btn btn-dark" type="button" data-demo="wrenk">Abrir la demo de Wrenk</button><a class="btn btn-line" href="wrenk.html">Ver cómo funciona</a></div>
+    </div>
+    <div class="shots p-wrenk"><button class="desk" type="button" data-demo="wrenk" data-screen="panel" aria-label="Abrir el panel de Wrenk en la demo"><img src="img/demo/wrenk/panel.webp" alt="Panel de Wrenk: gasto del año, kilómetros recorridos y coste por kilómetro de la flota" width="2560" height="1274" loading="lazy" decoding="async"></button></div>
+  </article>
+  </div>
+</section>
+
+<section class="wrap own" id="a-medida">
+  <div>
+    <div class="intro">
+      <h2>Desarrollo a medida</h2>
+      <p>Projekt, FinStack y Wrenk son desarrollos propios. El mismo método se aplica a cualquier otra necesidad, con trato directo con quien la programa.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Análisis</h3><p>Cómo se trabaja hoy, con qué documentos y dónde se pierde tiempo.</p></li>
+      <li><h3>Propuesta</h3><p>Qué conviene desarrollar o automatizar, qué no y por dónde empezar.</p></li>
+      <li><h3>Prueba</h3><p>La solución se valida con datos reales antes de ponerla en marcha.</p></li>
+    </ol>
+  </div>
+</section>
+
+<div class="wrap">
+<section class="cta has-form" id="contacto">
+    <div>
+      <h2>¿Qué necesitas resolver?</h2>
+      <p class="txt">Describe el proceso y cómo se hace actualmente. Recibirás una propuesta concreta.</p>
+    </div>
+    <form class="contact" data-subject="Contacto desde andreidev" novalidate>
+      <label><span>Nombre</span><input name="name" autocomplete="name" required></label>
+      <label><span>Empresa <i>(opcional)</i></span><input name="empresa" autocomplete="organization"></label>
+      <label class="full"><span>Email o teléfono</span><input name="contacto" autocomplete="email" required></label>
+      <label class="full"><span>Mensaje</span><textarea name="message" id="msg" required placeholder="Proceso actual y qué debería mejorar"></textarea></label>
+      <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="consent full"><input type="checkbox" name="consent" required><span>Acepto que se usen estos datos solo para responder a mi consulta.</span></label>
+      <details class="full"><summary>Información sobre privacidad</summary><p>Responsable: Andrei (AndreiDev), particular. Finalidad: responder a tu mensaje; no se usan para nada más ni se ceden a terceros. El envío se gestiona a través de Web3Forms, que reenvía el mensaje por email. Los datos se conservan mientras dure la conversación. Puedes pedir acceso, rectificación o supresión respondiendo al mismo correo.</p></details>
+      <button class="btn" type="submit">Enviar mensaje</button>
+      <p class="status" role="status" aria-live="polite"></p>
+      <div class="done"><strong>Mensaje enviado.</strong><p>Gracias. Recibirás respuesta lo antes posible.</p></div>
+    </form>
+</section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span data-year></span> AndreiDev</span>
+    <a href="https://github.com/adreidev" rel="me">github.com/adreidev</a>
+  </div>
+</footer>
+
+<script src="assets/apps.js?v=8"></script>
+<script src="assets/demo.js?v=8"></script>
+<script src="assets/contact.js"></script>
+<script src="assets/stats.js"></script>
+</body>
 </html>
