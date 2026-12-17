@@ -63,7 +63,8 @@ section[id],article[id]{scroll-margin-top:84px}
 .app ul{list-style:none}
 .app:not(.big) li{color:var(--muted);padding:11px 0;border-top:1px solid var(--border);font-size:14.5px}
 .app:not(.big) ul{margin-top:22px}
-.app:not(.big) li.next{color:var(--fg);font-weight:500}
+.app:not(.big) li b{display:block;color:var(--fg);font-weight:600}
+.head p b{color:var(--fg);font-weight:600}
 .app:not(.big) .actions{margin-top:20px}
 .big .info{padding:56px 56px 48px}
 .big h2{font-size:clamp(34px,4.8vw,56px);max-width:13ch}
@@ -72,21 +73,33 @@ section[id],article[id]{scroll-margin-top:84px}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:48px;padding-top:30px;border-top:1px solid var(--border)}
 .facts h3{font-size:15.5px;font-weight:600;letter-spacing:-.01em}
 .facts p{margin-top:4px;color:var(--muted);font-size:14.5px}
-.shots{position:relative;overflow:hidden;margin-top:auto}
-.shots button{display:block;border:0;padding:0;background:none;overflow:hidden;cursor:pointer;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
-.shots button:hover{transform:translateY(-6px)}
-.shots button:focus-visible{outline-color:#fff}
+.shots{position:relative;overflow:hidden;margin-top:auto;touch-action:pan-y}
+.shots button{border:0;background:none;cursor:pointer}
+.shots :focus-visible{outline-color:#fff}
 .shots img{display:block;max-width:none;height:auto}
-.p-projekt{height:clamp(260px,40vw,470px);background:radial-gradient(90% 120% at 100% 0%,#1f5560 0%,transparent 60%),linear-gradient(150deg,#13222a,#0c171c)}
-.p-finstack{height:400px;background:radial-gradient(90% 120% at 100% 0%,#60a5fa 0%,transparent 60%),linear-gradient(150deg,#2563eb,#1e3a9a)}
-.p-wrenk{height:400px;background:radial-gradient(90% 120% at 100% 0%,#ffb37a 0%,transparent 55%),linear-gradient(150deg,#f26c22,#8a3307)}
-.desk{position:absolute;top:48px;left:56px;width:74%;height:100%;border-radius:14px;background:#fff!important;box-shadow:0 40px 80px -20px rgb(0 0 0 / .45)}
-.desk img{width:119%;margin-left:-18.8%}
-.phone{position:absolute;top:84px;right:56px;width:23%;border-radius:26px;box-shadow:0 0 0 7px #0a0a0a,0 40px 80px -10px rgb(0 0 0 / .6)}
-.phone img{width:100%}
-.p-finstack .phone{top:44px;right:auto;left:50%;width:270px;margin-left:-135px}
-.p-wrenk .desk{top:44px;left:40px;width:800px;background:#e9e7e2!important}
-.p-wrenk .desk img{width:106%;margin-left:-6%}
+.p-projekt{height:clamp(440px,50vw,600px);background:radial-gradient(90% 120% at 100% 0%,#1f5560 0%,transparent 60%),linear-gradient(150deg,#13222a,#0c171c)}
+.p-finstack{height:470px;background:radial-gradient(90% 120% at 100% 0%,#60a5fa 0%,transparent 60%),linear-gradient(150deg,#2563eb,#1e3a9a)}
+.p-wrenk{height:470px;background:radial-gradient(90% 120% at 100% 0%,#f08a4b 0%,transparent 55%),linear-gradient(150deg,#b8480f,#6f2805)}
+/* Carrusel: pestañas con el nombre de cada pantalla */
+.tabs{position:absolute;z-index:2;inset:0 0 auto;display:flex;align-items:center;gap:2px;padding:18px 40px;color:#fff}
+.big .tabs{padding-inline:52px}
+.tabs .t{padding:9px 12px;border-radius:999px;color:rgb(255 255 255 / .86);font:500 13.5px/1 var(--font);white-space:nowrap;transition:background .2s,color .2s}
+.tabs .t:hover{color:#fff}
+.tabs .t[aria-pressed=true]{background:#fff;color:#0a0a0a}
+.tabs .pp{margin-left:auto;display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:50%;color:#fff}
+.tabs .pp:hover{background:rgb(255 255 255 / .16)}
+.tabs .pp svg{width:14px;height:14px;fill:currentColor}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .45s}
+.slide>button{display:block;padding:0;overflow:hidden}
+.desk{position:absolute;top:72px;left:56px;right:56px;width:calc(100% - 112px);height:100%;border-radius:14px;background:#fff!important;box-shadow:0 40px 80px -20px rgb(0 0 0 / .45)}
+.desk img{position:absolute;top:0;left:0;width:var(--z,119%);margin:var(--y,-.7%) 0 0 var(--x,-18.8%)}
+.desk.fit{top:120px;height:auto;aspect-ratio:1000/405}
+.phones{position:absolute;inset:72px 0 0;width:100%;display:flex!important;justify-content:center;gap:36px;padding-top:8px!important}
+.phones img{width:236px;height:auto;align-self:flex-start;border-radius:26px;box-shadow:0 0 0 7px #0a0a0a,0 40px 80px -10px rgb(0 0 0 / .6)}
+.p-finstack .phones img{width:270px}
+.p-wrenk .desk{left:40px;right:auto;width:800px;background:#e9e7e2!important}
+.p-wrenk .desk img{width:106%;margin:0 0 0 -6%}
 
 /* A medida */
 .own{padding-top:112px}
@@ -118,10 +131,16 @@ section[id],article[id]{scroll-margin-top:84px}
   .apps,.head,.own .intro,.facts,.steps{grid-template-columns:minmax(0,1fr)}
   .info,.big .info{padding:30px 22px 32px}
   .facts{gap:20px;margin-top:32px;padding-top:26px}
-  .p-projekt{height:330px}
-  .p-projekt .desk{top:32px;left:22px;width:640px}
-  .p-projekt .phone{top:64px;right:22px;width:128px;border-radius:17px;box-shadow:0 0 0 4px #0a0a0a,0 30px 50px -10px rgb(0 0 0 / .6)}
-  .p-finstack,.p-wrenk{height:360px}
+  .tabs,.big .tabs{padding:14px 16px;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs .t{padding:10px 11px;font-size:13px}
+  .tabs .pp{display:none}
+  .p-projekt{height:380px}
+  .desk{top:66px;left:22px;right:auto;width:620px}
+  .desk.fit{top:80px}
+  .phones{inset:66px 0 0;gap:26px}
+  .phones img{width:200px}
+  .p-finstack,.p-wrenk{height:420px}
   .p-wrenk .desk{left:22px}
   .own{padding-top:72px}
 }
@@ -178,7 +197,7 @@ section[id],article[id]{scroll-margin-top:84px}
         <h2>¿Esa obra da dinero o lo pierde?</h2>
       </div>
       <div>
-        <p>La IA lee los albaranes y registra el material. Las horas llegan con el fichaje del técnico. Projekt compara ambos con el presupuesto y señala los proyectos que se desvían.</p>
+        <p><b>Projekt lee tus albaranes automáticamente con IA</b> y actualiza el almacén. El técnico registra su trabajo desde el móvil y el programa calcula el coste real de cada obra frente a su presupuesto.</p>
         <div class="actions">
           <button class="btn btn-dark" type="button" data-demo="projekt">Abrir la demo de Projekt</button>
           <a class="btn btn-line" href="projekt.html">Ver los ocho módulos</a>
@@ -186,43 +205,58 @@ section[id],article[id]{scroll-margin-top:84px}
       </div>
     </div>
     <ul class="facts">
+      <li><h3>Almacén automático</h3><p>El albarán da entrada al material y lo que se usa en cada obra se descuenta del stock. Cada producto, con su coste y su ubicación en la nave.</p></li>
       <li><h3>Planificación</h3><p>Técnicos, vehículos y ausencias en el mismo planning semanal.</p></li>
-      <li><h3>Partes y fichaje</h3><p>El técnico ficha contra la orden desde el móvil y añade fotos y material. El registro de jornada se calcula a partir de esos fichajes.</p></li>
-      <li><h3>Facturación</h3><p>La factura parte del presupuesto, con el margen y lo pendiente de cobro de cada proyecto.</p></li>
+      <li><h3>Partes de trabajo</h3><p>Trabajo realizado, fotos y material usado, enviados desde el móvil y asociados a su orden.</p></li>
     </ul>
     </div>
     <div class="shots p-projekt">
-      <button class="desk" type="button" data-demo="projekt" data-screen="panel" aria-label="Abrir el panel de Projekt en la demo"><img src="img/demo/projekt/panel.webp" alt="Panel de Projekt: 18 proyectos activos, 3 por encima del presupuesto y 56.038,89 € pendientes de cobro" width="2560" height="1274" loading="lazy" decoding="async"></button>
-      <button class="phone" type="button" data-demo="projekt" data-role="tecnico" data-screen="mijornada" aria-label="Abrir la app del técnico en la demo"><img src="img/demo/projekt/m/mijornada.webp" alt="Jornada del técnico en el móvil, con el fichaje en curso" width="510" height="1108" loading="lazy" decoding="async"></button>
+      <div class="slide on" data-label="Planificación"><button class="desk" type="button" data-demo="projekt" data-screen="planificacion" aria-label="Abrir «Planificación» en la demo"><img src="img/demo/projekt/planificacion.webp" alt="Planning de Projekt con técnicos, órdenes de trabajo y ausencias por semana" width="2560" height="1274" loading="lazy" decoding="async"></button></div>
+      <div class="slide" data-label="Coste de obra"><button class="desk fit" type="button" data-demo="projekt" data-screen="proyecto" aria-label="Abrir «Coste de obra» en la demo" style="--z:161%;--x:-25.4%;--y:-33.5%"><img data-src="img/demo/projekt/proyecto.webp" alt="Proyecto en Projekt: presupuesto, costes acumulados y margen" width="2560" height="1274" loading="lazy" decoding="async"></button></div>
+      <div class="slide" data-label="Órdenes"><button class="desk" type="button" data-demo="projekt" data-screen="ordenes" aria-label="Abrir «Órdenes» en la demo"><img data-src="img/demo/projekt/ordenes.webp" alt="Órdenes de trabajo abiertas con cliente, tipo y estado" width="2560" height="1274" loading="lazy" decoding="async"></button></div>
+      <div class="slide" data-label="App del técnico"><button class="phones" type="button" data-demo="projekt" data-role="tecnico" data-screen="ot" aria-label="Abrir «App del técnico» en la demo"><img data-src="img/demo/projekt/m/planning.webp" alt="Planning del técnico en el móvil" width="510" height="1108" loading="lazy" decoding="async"><img data-src="img/demo/projekt/m/ot.webp" alt="Orden de trabajo en el móvil, con cliente, dirección y equipo" width="510" height="1108" loading="lazy" decoding="async"><img data-src="img/demo/projekt/m/mijornada-3.webp" alt="Próximos trabajos y gastos del técnico" width="510" height="1108" loading="lazy" decoding="async"></button></div>
+      <div class="slide" data-label="Almacén"><button class="desk" type="button" data-demo="projekt" data-screen="productos" aria-label="Abrir «Almacén» en la demo"><img data-src="img/demo/projekt/productos.webp" alt="Productos del almacén con ubicación, stock y coste" width="2560" height="1274" loading="lazy" decoding="async"></button></div>
     </div>
   </article>
   <article class="panel app" id="finstack">
     <div class="info">
     <div class="name"><img src="img/lg-finstack.svg" alt="" width="40" height="40"><span><b>FinStack</b>, para tu dinero</span></div>
     <h2>¿Cuánto de tu saldo ya está gastado?</h2>
-    <p>FinStack descuenta del saldo el alquiler, las cuotas y las suscripciones de los próximos 30 días.</p>
+    <p>FinStack reúne todas tus cuentas y descuenta del saldo lo que está por llegar: alquiler, cuotas y suscripciones de los próximos 30 días.</p>
     <ul>
-      <li>La IA lee el ticket y registra comercio, fecha, importe y categoría.</li>
-      <li>Importación de extractos de CaixaBank y Santander.</li>
-      <li>Detección de subidas de precio en cargos periódicos.</li>
+      <li><b>Lectura automática con IA de tickets y recibos</b> Cada gasto se registra con comercio, fecha, importe y categoría.</li>
+      <li><b>Importación de tus extractos bancarios</b> En Excel o CSV, con reglas que categorizan los movimientos.</li>
+      <li><b>Control de recurrentes</b> Detecta suscripciones y cargos periódicos, y avisa si suben de precio.</li>
+      <li><b>Informes</b> En qué se va el dinero, cuánto ahorras y cómo vas frente al año anterior.</li>
     </ul>
     <div class="actions"><button class="btn btn-dark" type="button" data-demo="finstack">Abrir la demo de FinStack</button><a class="btn btn-line" href="finstack.html">Ver cómo funciona</a></div>
     </div>
-    <div class="shots p-finstack"><button class="phone" type="button" data-demo="finstack" data-screen="dashboard" aria-label="Abrir el panel de FinStack en la demo"><img src="img/demo/finstack/m/dashboard.webp" alt="FinStack en el móvil: saldo disponible y pagos previstos a 30 días" width="510" height="1108" loading="lazy" decoding="async"></button></div>
+    <div class="shots p-finstack">
+      <div class="slide on" data-label="Saldo"><button class="phones" type="button" data-demo="finstack" data-screen="dashboard" aria-label="Abrir «Saldo» en la demo"><img src="img/demo/finstack/m/dashboard.webp" alt="FinStack en el móvil: saldo disponible y pagos previstos a 30 días" width="510" height="1108" loading="lazy" decoding="async"></button></div>
+      <div class="slide" data-label="Informes"><button class="phones" type="button" data-demo="finstack" data-screen="informes" aria-label="Abrir «Informes» en la demo"><img data-src="img/demo/finstack/m/informes.webp" alt="Flujo de dinero del año, con entradas, salidas y tasa de ahorro" width="510" height="1108" loading="lazy" decoding="async"></button></div>
+      <div class="slide" data-label="Recurrentes"><button class="phones" type="button" data-demo="finstack" data-screen="recurrentes" aria-label="Abrir «Recurrentes» en la demo"><img data-src="img/demo/finstack/m/recurrentes.webp" alt="Subida de precio detectada y cargos periódicos" width="510" height="1108" loading="lazy" decoding="async"></button></div>
+      <div class="slide" data-label="Presupuestos"><button class="phones" type="button" data-demo="finstack" data-screen="presupuestos" aria-label="Abrir «Presupuestos» en la demo"><img data-src="img/demo/finstack/m/presupuestos.webp" alt="Presupuestos del mes, gasto comprometido y ahorro real" width="510" height="1108" loading="lazy" decoding="async"></button></div>
+    </div>
   </article>
   <article class="panel app" id="wrenk">
     <div class="info">
     <div class="name"><img src="img/lg-wrenk.svg" alt="" width="40" height="40"><span><b>Wrenk</b>, para tu flota</span></div>
     <h2>¿Qué furgoneta te sale más cara?</h2>
-    <p>Wrenk reúne combustible, taller, seguro y peajes de cada vehículo y calcula su coste por kilómetro.</p>
+    <p>Wrenk reúne combustible, mantenimientos y demás gastos en un solo lugar. Calcula el coste por kilómetro de cada vehículo y te avisa antes de cada mantenimiento y de que caduque la ITV.</p>
     <ul>
-      <li>ITV, seguros y mantenimientos con fecha, antes de que venzan.</li>
-      <li>Cada repostaje, comparado con los precios oficiales de la zona.</li>
-      <li class="next">Próximamente: lectura con IA de tickets de repostaje y facturas de taller.</li>
+      <li><b>Lectura automática con IA de tickets y facturas de taller</b> Cada gasto queda registrado en su vehículo.</li>
+      <li><b>Precios de las gasolineras más cercanas</b> Datos oficiales, actualizados dos veces al día.</li>
+      <li><b>Mantenimiento preventivo</b> Por kilómetros o por tiempo, con la fecha estimada según el uso real.</li>
+      <li><b>Documentación</b> Pólizas, permisos y facturas guardados junto a cada vehículo.</li>
     </ul>
     <div class="actions"><button class="btn btn-dark" type="button" data-demo="wrenk">Abrir la demo de Wrenk</button><a class="btn btn-line" href="wrenk.html">Ver cómo funciona</a></div>
     </div>
-    <div class="shots p-wrenk"><button class="desk" type="button" data-demo="wrenk" data-screen="panel" aria-label="Abrir el panel de Wrenk en la demo"><img src="img/demo/wrenk/panel.webp" alt="Panel de Wrenk: gasto del año, kilómetros recorridos y coste por kilómetro de la flota" width="2560" height="1274" loading="lazy" decoding="async"></button></div>
+    <div class="shots p-wrenk">
+      <div class="slide on" data-label="Panel"><button class="desk" type="button" data-demo="wrenk" data-screen="panel" aria-label="Abrir «Panel» en la demo"><img src="img/demo/wrenk/panel.webp" alt="Panel de Wrenk: gasto del año, kilómetros recorridos y coste por kilómetro de la flota" width="2560" height="1274" loading="lazy" decoding="async"></button></div>
+      <div class="slide" data-label="Comparativa"><button class="desk" type="button" data-demo="wrenk" data-screen="panel" aria-label="Abrir «Comparativa» en la demo"><img data-src="img/demo/wrenk/panel-2.webp" alt="Comparativa de vehículos por kilómetros y gasto" width="2560" height="1274" loading="lazy" decoding="async"></button></div>
+      <div class="slide" data-label="Combustible"><button class="desk" type="button" data-demo="wrenk" data-screen="combustible" aria-label="Abrir «Combustible» en la demo"><img data-src="img/demo/wrenk/combustible.webp" alt="Precios oficiales de combustible por gasolinera" width="2560" height="1274" loading="lazy" decoding="async"></button></div>
+      <div class="slide" data-label="Preventivos"><button class="desk" type="button" data-demo="wrenk" data-screen="preventivos" aria-label="Abrir «Preventivos» en la demo"><img data-src="img/demo/wrenk/preventivos.webp" alt="Mantenimientos preventivos con el último cambio y el próximo" width="2560" height="1274" loading="lazy" decoding="async"></button></div>
+    </div>
   </article>
   </div>
 </section>
@@ -274,5 +308,60 @@ section[id],article[id]{scroll-margin-top:84px}
 <script src="assets/demo.js?v=8"></script>
 <script src="assets/contact.js"></script>
 <script src="assets/stats.js"></script>
+<script>
+/* Carrusel de capturas: avanza solo mientras está a la vista, una tarjeta cada vez, y se detiene al usarlo */
+(() => {
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const ico = { pause:'<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h3v10H3zM8 2h3v10H8z"/></svg>', play:'<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 1.5 12 7l-8.5 5.5z"/></svg>' };
+  const all = [...document.querySelectorAll('.shots')].map(box => {
+    const slides = [...box.querySelectorAll('.slide')], bar = document.createElement('div');
+    const c = { box, at:0, auto:!still, seen:false, hold:false };
+    const load = i => slides[i].querySelectorAll('img[data-src]').forEach(m => { m.loading = 'eager'; m.src = m.dataset.src; m.removeAttribute('data-src'); });
+    bar.className = 'tabs'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Pantallas');
+    const tabs = slides.map((s, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 't'; b.textContent = s.dataset.label;
+      b.onclick = () => { c.stop(); c.go(i); };
+      bar.append(b); return b;
+    });
+    const pp = document.createElement('button');
+    pp.type = 'button'; pp.className = 'pp';
+    pp.onclick = () => c.set(!c.auto);
+    c.set = on => { c.auto = on; pp.innerHTML = on ? ico.pause : ico.play; pp.setAttribute('aria-label', on ? 'Detener el pase de pantallas' : 'Reanudar el pase de pantallas'); };
+    c.stop = () => c.set(false);
+    c.go = i => {
+      c.at = (i + slides.length) % slides.length;
+      load(c.at);
+      slides.forEach((s, k) => s.classList.toggle('on', k === c.at));
+      tabs.forEach((b, k) => b.setAttribute('aria-pressed', k === c.at));
+      const t = tabs[c.at];
+      if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left:t.offsetLeft - (bar.clientWidth - t.offsetWidth) / 2, behavior:still ? 'auto' : 'smooth' });
+      if (c.seen) load((c.at + 1) % slides.length);
+    };
+    bar.append(pp); box.prepend(bar); c.set(c.auto); c.go(0);
+    box.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') c.hold = true; });
+    box.addEventListener('pointerleave', () => { c.hold = false; });
+    box.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) c.hold = true; });
+    box.addEventListener('focusout', () => { c.hold = false; });
+    let x = 0, y = 0;
+    box.addEventListener('touchstart', e => { x = e.touches[0].clientX; y = e.touches[0].clientY; }, { passive:true });
+    box.addEventListener('touchend', e => {
+      if (e.target.closest('.tabs')) return;
+      const dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) { c.stop(); c.go(c.at + (dx < 0 ? 1 : -1)); }
+    }, { passive:true });
+    new IntersectionObserver(([e]) => { c.seen = e.intersectionRatio >= .5; if (c.seen) load((c.at + 1) % slides.length); }, { threshold:[0, .5] }).observe(box);
+    return c;
+  });
+  let turn = 0;
+  setInterval(() => {
+    if (document.hidden || document.querySelector('dialog[open]')) return;
+    for (let k = 0; k < all.length; k++) {
+      const c = all[turn++ % all.length];
+      if (c.auto && c.seen && !c.hold) { c.go(c.at + 1); break; }
+    }
+  }, 4500);
+})();
+</script>
 </body>
 </html>
